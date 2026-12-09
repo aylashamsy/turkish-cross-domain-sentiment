@@ -22,6 +22,8 @@ __pycache__/
 # Datasets
 data/raw/*
 data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
 
 # Saved models
 models/lstm/*

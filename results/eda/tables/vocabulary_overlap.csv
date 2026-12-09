@@ -1,0 +1,10 @@
+Metric,Value
+Movie Vocabulary,144749.0
+Hotel Vocabulary,95733.0
+Common Vocabulary,34597.0
+Union Vocabulary,205885.0
+Movie-only Vocabulary,110152.0
+Hotel-only Vocabulary,61136.0
+Jaccard Similarity,0.1680404109090026
+Movie Shared Vocabulary (%),23.901374102757185
+Hotel Shared Vocabulary (%),36.139053408960336
