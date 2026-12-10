@@ -1,0 +1,9 @@
+Metric,Before Cleaning,After Cleaning,Difference
+Total Reviews,65000,65000,0
+Empty Reviews,0,0,0
+Placeholder-only Reviews,0,0,0
+Duplicated Texts,539,606,67
+Conflicting Unique Texts,7,8,1
+Conflicting Rows,24,27,3
+Train-Test Overlap,84,101,17
+Cross-Domain Overlap,0,3,3

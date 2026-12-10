@@ -1,0 +1,16 @@
+Partition A,Partition B,Text Overlap,ID Overlap
+Movie Train,Movie Validation,0,0
+Movie Train,Movie Test,0,0
+Movie Train,Hotel Train,0,0
+Movie Train,Hotel Validation,0,0
+Movie Train,Hotel Test,0,0
+Movie Validation,Movie Test,0,0
+Movie Validation,Hotel Train,0,0
+Movie Validation,Hotel Validation,0,0
+Movie Validation,Hotel Test,0,0
+Movie Test,Hotel Train,0,0
+Movie Test,Hotel Validation,0,0
+Movie Test,Hotel Test,0,0
+Hotel Train,Hotel Validation,0,0
+Hotel Train,Hotel Test,0,0
+Hotel Validation,Hotel Test,0,0

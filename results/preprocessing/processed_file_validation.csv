@@ -1,0 +1,7 @@
+Dataset,Rows,Correct Size,Correct IDs,Correct Labels,Correct Texts,Passed
+movie_train,42576,True,True,True,True,True
+movie_validation,5322,True,True,True,True,True
+movie_test,5323,True,True,True,True,True
+hotel_train,8929,True,True,True,True,True
+hotel_validation,1116,True,True,True,True,True
+hotel_test,1117,True,True,True,True,True

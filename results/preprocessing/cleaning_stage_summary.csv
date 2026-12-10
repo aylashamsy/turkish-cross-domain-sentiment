@@ -1,0 +1,6 @@
+Operation,Changed Reviews,Percentage
+HTML Cleaning & Initial Whitespace Normalization,59704,91.85
+Unicode Normalization,0,0.0
+Contact Anonymization,198,0.3
+Turkish Lowercase,32533,50.05
+Final Whitespace Normalization,0,0.0

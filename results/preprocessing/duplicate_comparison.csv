@@ -1,0 +1,3 @@
+Type,total_reviews,raw_unique,cleaned_unique,raw_duplicates,cleaned_duplicates
+Hotel Review,11600,11189,11167,411,433
+Movie Review,53400,53272,53230,128,170

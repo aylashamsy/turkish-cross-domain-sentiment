@@ -1,0 +1,5 @@
+Operation,Before,Removed,After,Removed Percentage
+Empty and Placeholder-only Removal,65000,0,65000,0.0
+Conflicting Label Removal,65000,27,64973,0.0415
+Cross-Domain Overlap Removal,64973,15,64958,0.0231
+Duplicate Review Removal,64958,575,64383,0.8852

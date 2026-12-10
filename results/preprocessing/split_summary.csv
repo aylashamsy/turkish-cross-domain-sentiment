@@ -1,0 +1,7 @@
+Partition,Total,Negative,Positive,Negative (%),Positive (%)
+Movie Train,42576,21306,21270,50.04,49.96
+Movie Validation,5322,2663,2659,50.04,49.96
+Movie Test,5323,2664,2659,50.05,49.95
+Hotel Train,8929,4511,4418,50.52,49.48
+Hotel Validation,1116,564,552,50.54,49.46
+Hotel Test,1117,564,553,50.49,49.51

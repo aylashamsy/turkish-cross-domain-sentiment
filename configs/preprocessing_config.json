@@ -1,0 +1,32 @@
+{
+    "random_state": 42,
+    "split": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+    },
+    "label_mapping": {
+        "Negative": 0,
+        "Positive": 1
+    },
+    "text_preprocessing": {
+        "unicode_normalization": "NFC",
+        "turkish_lowercase": true,
+        "html_cleaning": true,
+        "contact_anonymization": true,
+        "stopword_removal": false,
+        "stemming": false,
+        "lemmatization": false
+    },
+    "lstm": {
+        "max_tokens": 50000,
+        "max_sequence_length": 256,
+        "embedding_dim": 128,
+        "padding": "post",
+        "truncation": "post",
+        "padding_id": 0,
+        "oov_id": 1,
+        "standardize": null,
+        "split": "whitespace"
+    }
+}

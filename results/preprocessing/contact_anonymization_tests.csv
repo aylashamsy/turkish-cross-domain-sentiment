@@ -1,0 +1,31 @@
+Original,Expected,Actual,Passed
+user@hotmail.com,[email],[email],True
+user@example.com.tr,[email],[email],True
+user@example.de,[email],[email],True
+user@example.co.uk,[email],[email],True
+user@hotmail com,[email],[email],True
+user @ hotmail com,[email],[email],True
+user @ gmail.com,[email],[email],True
+user@gmail . com,[email],[email],True
+user@hotmail,[email],[email],True
+user@gmail,[email],[email],True
+user @ yahoo,[email],[email],True
+user@hotmail.comGeleceğe,[email] Geleceğe,[email] Geleceğe,True
+https://example.com,[url],[url],True
+www.example.com,[url],[url],True
+imdb.com,[url],[url],True
+example.com.tr,[url],[url],True
+imdb.com/title/123,[url],[url],True
+www.example.com!,[url]!,[url]!,True
+@example_user haklısın.,[user] haklısın.,[user] haklısın.,True
+D@bbe,D@bbe,D@bbe,True
+intik@m,intik@m,intik@m,True
+g@türdüğü,g@türdüğü,g@türdüğü,True
+t@m@men,t@m@men,t@m@men,True
+z@mansa,z@mansa,z@mansa,True
+b@mbaşka,b@mbaşka,b@mbaşka,True
+:@,:@,:@,True
+:@sırf,:@sırf,:@sırf,True
+@@@@@@,@@@@@@,@@@@@@,True
+Harika! 😊,Harika! 😊,Harika! 😊,True
+Bu film güzel değil.,Bu film güzel değil.,Bu film güzel değil.,True
