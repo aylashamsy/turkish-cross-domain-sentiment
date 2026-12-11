@@ -51,18 +51,79 @@ Both domains contain positive and negative sentiment labels.
 
 Python, TensorFlow, Keras, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Hugging Face Datasets and Jupyter Notebook.
 
-## Installation
+## Environment and verification
 
-```bash
+Create a virtual environment with a Python version supported by the pinned
+dependencies. In PowerShell, run these commands from the repository root.
+
+```powershell
 python -m venv .venv
-python -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-lock.txt
+python tests/check_environment.py
+python -m unittest discover -s tests -v
+python tests/verify_research.py
+python -m jupyter lab
 ```
 
-Activate the virtual environment before installing the dependencies.
+`requirements.txt` lists the direct dependencies. Use the lockfile to reproduce
+the recorded experiment. The synthetic tests run without the HUMIR data.
+The research verification requires the existing raw CSV and six processed
+partitions. It checks filtering counts, exact row order, labels, text and ID
+overlap, then trains and evaluates the Movie baseline on training and validation
+only. It writes no datasets, models, or figures.
 
-## Project Status
+## Project architecture
 
-Under development. Experimental results will be added after model training and evaluation.
+| Location | Responsibility |
+|---|---|
+| `notebooks/` | Learning examples, experiment orchestration, interpretation, and plots |
+| `configs/` | Preprocessing, split, LSTM preparation, and baseline experiment settings |
+| `src/config.py`, `src/utils.py` | Repository paths, dataset identifier, and output directories |
+| `src/data_loader.py` | Local CSV and JSON loading, validation, memory measurement, and feature/label selection |
+| `src/preprocessing.py`, `src/data_quality.py` | Turkish text cleaning, contact masking, overlap checks, and ordered filtering |
+| `src/data_splitting.py` | Label encoding, stratified partitions, and partition export and validation |
+| `src/text_analysis.py` | Review lengths, token counts, vocabulary overlap, coverage, and n-grams |
+| `src/baseline.py`, `src/evaluation.py` | Sparse TF-IDF, Logistic Regression, coefficients, and binary and macro metrics |
+| `src/visualization.py` | Exploratory, coverage, confusion-matrix, and coefficient figures |
+| `tests/` | Environment check, synthetic unit tests, and read-only research verification |
+| `data/`, `models/`, `results/`, `report/` | Local datasets, optional model artifacts, analysis results, and reporting |
+
+## Notebook workflow
+
+1. `00_lstm_learning.ipynb` demonstrates LSTM mechanics on synthetic reviews.
+2. `01_data_exploration.ipynb` reads `data/raw/humir_sentiment.csv`. If missing,
+   it fetches the HUMIR training split and creates the local CSV. It outputs
+   aggregate descriptive statistics and exploratory figures.
+3. `02_data_preprocessing.ipynb` cleans and filters reviews, encodes Negative as 0
+   and Positive as 1, and builds deterministic, stratified 80/10/10 partitions
+   with seed 42. By default it verifies the existing CSVs. For a fresh local
+   dataset, set `EXPORT_PARTITIONS = True` in the export cell when all six
+   destinations are absent. The notebook reads settings from
+   `configs/preprocessing_config.json`.
+4. `03_logistic_regression_baseline.ipynb` starts with synthetic TF-IDF and
+   Logistic Regression examples, then runs Movie training, validation, and
+   coefficient analysis. The vectorizer fits on Movie training only and
+   transforms validation using the fitted vocabulary. Baseline settings are
+   in `configs/baseline_config.json`.
+
+Start the notebooks from the repository root or the `notebooks/` directory.
+Keep raw and processed reviews local. Committed analysis outputs should contain
+aggregate results or synthetic examples.
+
+## Project status and limitations
+
+Day 4, Steps 1–9 are complete through Movie Logistic Regression validation and
+coefficient analysis. Hotel Logistic Regression training and validation is the
+next experimental step. Cross-domain evaluation and real-data LSTM experiments
+are pending.
+
+The experiment covers only movie and hotel reviews, with substantially fewer
+hotel reviews. Leakage checks cover exact cleaned text and review IDs. Near
+duplicates and paraphrases can still overlap. Contact masking follows the
+existing pattern-based rules. Whitespace TF-IDF leaves punctuation and Turkish
+word variants in the feature space. Movie validation alone provides no estimate
+of Hotel or cross-domain performance.
 
 ## Academic Context
 

@@ -7,6 +7,8 @@ env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.pyc
+*.pyo
 
 # Jupyter
 .ipynb_checkpoints/
