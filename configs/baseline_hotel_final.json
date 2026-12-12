@@ -1,0 +1,26 @@
+{
+    "tfidf": {
+        "analyzer": "word",
+        "tokenizer": "whitespace",
+        "token_pattern": null,
+        "lowercase": false,
+        "ngram_range": [
+            1,
+            1
+        ],
+        "max_features": 20000,
+        "min_df": 2,
+        "max_df": 1.0,
+        "sublinear_tf": true,
+        "norm": "l2",
+        "smooth_idf": true,
+        "stop_words": null,
+        "dtype": "float64"
+    },
+    "logistic_regression": {
+        "C": 10.0,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+    }
+}

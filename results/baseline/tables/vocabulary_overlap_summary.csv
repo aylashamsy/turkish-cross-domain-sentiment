@@ -1,0 +1,3 @@
+Comparison,Movie Vocabulary,Hotel Vocabulary,Shared Features,Union Size,Jaccard Similarity
+All Features,50000,20000,8458,61542,0.13743459751064313
+Unigram Only,23809,20000,8458,35351,0.23925772962575317

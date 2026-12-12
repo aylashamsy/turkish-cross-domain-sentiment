@@ -1,0 +1,9 @@
+{
+    "additional_C_values": [
+        20.0,
+        50.0,
+        100.0
+    ],
+    "selection_metric": "Macro F1",
+    "tie_break_metric": "Accuracy"
+}

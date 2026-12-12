@@ -1,0 +1,20 @@
+{
+    "search_space": {
+        "C": [0.1, 0.5, 1.0, 5.0, 10.0],
+        "ngram_range": [
+            [1, 1],
+            [1, 2]
+        ],
+        "max_features": [
+            20000,
+            50000,
+            100000
+        ]
+    },
+    "selection_metric": "Macro F1",
+    "tie_break_metric": "Accuracy",
+    "domains": [
+        "Movie",
+        "Hotel"
+    ]
+}

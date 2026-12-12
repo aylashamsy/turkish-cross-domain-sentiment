@@ -1,0 +1,3 @@
+Domain,Training Samples,Vocabulary Size,Sparse Memory (MiB),Vectorization Time (s),Training Time (s),Optimization Iterations
+Movie,42576,50000,16.925804138183594,8.821200299997145,0.45605459999933373,17
+Hotel,8929,50000,8.330883026123047,3.8375054000025557,0.2389551999985997,16

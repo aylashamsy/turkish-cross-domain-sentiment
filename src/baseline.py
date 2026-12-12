@@ -90,3 +90,45 @@ def feature_coefficients(
         "Feature": vectorizer.get_feature_names_out(),
         "Weight": model.coef_[0],
     })
+
+def train_baseline(
+    train_texts: pd.Series,
+    train_labels: pd.Series,
+    config: dict
+) -> tuple:
+    """Train a source-domain TF-IDF and Logistic Regression baseline."""
+
+    vectorizer = create_vectorizer(config)
+
+    train_matrix, vectorization_time = fit_tfidf(
+        vectorizer,
+        train_texts
+    )
+
+    model = create_logistic_model(config)
+
+    training_time = fit_model(
+        model,
+        train_matrix,
+        train_labels
+    )
+
+    training_info = {
+        "Training Samples": len(train_texts),
+
+        "Actual Features": len(
+            vectorizer.vocabulary_
+        ),
+
+        "Vectorization Time (s)": vectorization_time,
+
+        "Training Time (s)": training_time,
+
+        "Optimization Iterations": int(
+            model.n_iter_[0]
+        ),
+
+        **analyze_sparse_matrix(train_matrix)
+    }
+
+    return vectorizer, model, training_info

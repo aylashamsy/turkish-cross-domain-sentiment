@@ -100,3 +100,156 @@ def ngram_counts(features: Iterable[str]) -> pd.Series:
     counts = counts.value_counts().sort_index()
     counts.index = [f"{n}-gram" for n in counts.index]
     return counts
+
+def analyze_token_coverage(
+    vectorizer,
+    texts: Iterable[str]
+) -> dict:
+    """Measure unigram token coverage in a target corpus."""
+
+    vocabulary = {
+        feature
+        for feature in vectorizer.vocabulary_
+        if len(feature.split()) == 1
+    }
+
+    token_counter = build_word_counter(texts)
+
+    total_tokens = sum(token_counter.values())
+
+    known_tokens = sum(
+        count
+        for token, count in token_counter.items()
+        if token in vocabulary
+    )
+
+    unknown_tokens = total_tokens - known_tokens
+
+    unique_tokens = len(token_counter)
+
+    known_unique_tokens = sum(
+        token in vocabulary
+        for token in token_counter
+    )
+
+    return {
+        "Total Tokens": total_tokens,
+        "Known Tokens": known_tokens,
+        "OOV Tokens": unknown_tokens,
+
+        "Token Coverage (%)": (
+            known_tokens / total_tokens * 100
+            if total_tokens else 0.0
+        ),
+
+        "Token OOV Rate (%)": (
+            unknown_tokens / total_tokens * 100
+            if total_tokens else 0.0
+        ),
+
+        "Unique Tokens": unique_tokens,
+
+        "Known Unique Tokens": known_unique_tokens,
+
+        "Unique Token Coverage (%)": (
+            known_unique_tokens / unique_tokens * 100
+            if unique_tokens else 0.0
+        )
+    }
+    
+def analyze_feature_coverage(
+    vectorizer,
+    texts: Iterable[str]
+) -> dict:
+    """Measure coverage of the vectorizer's generated features."""
+
+    analyzer = vectorizer.build_analyzer()
+
+    vocabulary = vectorizer.vocabulary_
+
+    total_features = 0
+    known_features = 0
+    total_reviews = 0
+    zero_feature_reviews = 0
+
+    for text in texts:
+
+        features = analyzer(text)
+
+        known_count = sum(
+            feature in vocabulary
+            for feature in features
+        )
+
+        total_features += len(features)
+        known_features += known_count
+
+        total_reviews += 1
+
+        if known_count == 0:
+            zero_feature_reviews += 1
+
+    return {
+        "Generated Features": total_features,
+        "Known Features": known_features,
+
+        "Unknown Features": (
+            total_features - known_features
+        ),
+
+        "Feature Coverage (%)": (
+            known_features / total_features * 100
+            if total_features else 0.0
+        ),
+
+        "Feature OOV Rate (%)": (
+            (total_features - known_features)
+            / total_features * 100
+            if total_features else 0.0
+        ),
+
+        "Zero-vector Reviews": zero_feature_reviews,
+
+        "Zero-vector Rate (%)": (
+            zero_feature_reviews / total_reviews * 100
+            if total_reviews else 0.0
+        )
+    }
+    
+def evaluate_vocabulary_coverage(
+    vectorizer,
+    texts: pd.Series,
+    *,
+    source_domain: str,
+    target_domain: str
+) -> dict:
+    """Combine token and feature coverage statistics."""
+
+    return {
+        "Source Domain": source_domain,
+
+        "Target Domain": target_domain,
+
+        "Experiment Type": (
+            "In-domain"
+            if source_domain == target_domain
+            else "Cross-domain"
+        ),
+
+        "Evaluation Samples": len(texts),
+
+        "Vocabulary Size": len(
+            vectorizer.vocabulary_
+        ),
+
+        **analyze_token_coverage(
+            vectorizer,
+            texts
+        ),
+
+        **analyze_feature_coverage(
+            vectorizer,
+            texts
+        )
+    }    
+        

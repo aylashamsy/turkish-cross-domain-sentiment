@@ -132,3 +132,68 @@ Artificial Intelligence Course Project
 Department of Computer Engineering
 
 Dokuz Eylül University, Türkiye
+
+## Logistic Regression Baseline
+
+Two independent TF-IDF and Logistic Regression classifiers were developed to investigate in-domain performance and zero-shot cross-domain sentiment classification.
+
+### Experimental Results
+
+| Training Domain | Test Domain | Accuracy | Macro F1 |
+|---|---|---:|---:|
+| Movie | Movie | 90.27% | 90.27% |
+| Movie | Hotel | 87.20% | 87.11% |
+| Hotel | Movie | 71.82% | 71.82% |
+| Hotel | Hotel | 95.26% | 95.25% |
+
+### Selected Hyperparameters
+
+| Parameter | Movie | Hotel |
+|---|---|---|
+| C | 10.0 | 10.0 |
+| N-gram range | (1, 2) | (1, 1) |
+| Maximum features | 50,000 | 20,000 |
+
+A total of 66 hyperparameter configurations were evaluated using source-domain validation partitions.
+
+### Main Findings
+
+- Both classifiers achieved strong in-domain performance.
+- Cross-domain performance was asymmetric.
+- The movie classifier demonstrated stronger transferability to the hotel domain.
+- The hotel classifier experienced a larger performance drop when transferred to movie reviews.
+- Vocabulary coverage and dataset size differences require further investigation.
+
+### Development Progress
+
+- [x] Environment setup and LSTM fundamentals
+- [x] Dataset acquisition and exploratory analysis
+- [x] Text preprocessing and dataset partitioning
+- [x] Project modularization
+- [x] TF-IDF and Logistic Regression baseline
+- [x] Hyperparameter selection
+- [x] In-domain and cross-domain baseline evaluation
+- [x] Vocabulary and OOV analysis
+- [ ] Movie LSTM
+- [ ] Hotel LSTM
+- [ ] Equal-size experiments
+- [ ] Comparative error analysis
+- [ ] Final research report
+
+### Baseline Reproduction
+
+Run `notebooks/03_logistic_regression_baseline.ipynb` using the configured Python environment after preparing the dataset partitions.
+
+Experimental configurations are stored in `configs/`, reusable Python implementations in `src/`, and aggregate experimental results in `results/baseline/`.
+
+Run automated tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Run the original research regression verification:
+
+```bash
+python tests/verify_research.py
+```
