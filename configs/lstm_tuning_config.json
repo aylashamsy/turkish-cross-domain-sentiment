@@ -1,0 +1,16 @@
+{
+    "protocol": "day7-v1",
+    "trial_budget": 37,
+    "seeds": [42, 123, 2026],
+    "finalists": 3,
+    "selection": "Maximum validation Macro F1 at minimum validation loss. For finalists use three-seed means. Break ties by lower loss, fewer parameters, then configuration ID.",
+    "space": {
+        "max_vocabulary_size": [10000, 20000, 30000, 50000, 75000, 100000],
+        "max_sequence_length": [64, 128, 256, 512],
+        "embedding_dim": [32, 64, 128],
+        "lstm_units": [32, 64, 128],
+        "dropout_rate": [0.2, 0.3, 0.5],
+        "learning_rate": [0.0001, 0.0005, 0.001],
+        "batch_size": [32, 64, 128]
+    }
+}
