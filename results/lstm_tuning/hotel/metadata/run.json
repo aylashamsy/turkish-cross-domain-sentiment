@@ -1,0 +1,112 @@
+{
+  "identity": {
+    "domain": "Hotel",
+    "implementation": "69980461112351875e895b2a362850c082a2049214f253f54ba5f68ccc3226cb",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "baseline": {
+      "model_name": "hotel_lstm",
+      "source_domain": "Hotel",
+      "random_seed": 42,
+      "max_vocabulary_size": 50000,
+      "max_sequence_length": 128,
+      "embedding_dim": 128,
+      "lstm_units": 64,
+      "dropout_rate": 0.3,
+      "mask_zero": true,
+      "return_sequences": false,
+      "standardize": null,
+      "split": "whitespace",
+      "batch_size": 64,
+      "max_epochs": 15,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "loss": "BinaryCrossentropy",
+      "early_stopping_patience": 3,
+      "monitor": "val_loss",
+      "classification_threshold": 0.5,
+      "mode": "min"
+    },
+    "search": {
+      "protocol": "day7-v1",
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "finalists": 3,
+      "selection": "Maximum validation Macro F1 at minimum validation loss. For finalists use three-seed means. Break ties by lower loss, fewer parameters, then configuration ID.",
+      "space": {
+        "max_vocabulary_size": [
+          10000,
+          20000,
+          30000,
+          50000,
+          75000,
+          100000
+        ],
+        "max_sequence_length": [
+          64,
+          128,
+          256,
+          512
+        ],
+        "embedding_dim": [
+          32,
+          64,
+          128
+        ],
+        "lstm_units": [
+          32,
+          64,
+          128
+        ],
+        "dropout_rate": [
+          0.2,
+          0.3,
+          0.5
+        ],
+        "learning_rate": [
+          0.0001,
+          0.0005,
+          0.001
+        ],
+        "batch_size": [
+          32,
+          64,
+          128
+        ]
+      }
+    },
+    "fingerprints": {
+      "train": "4948100ecebe799d3c5b2a6e2699ff5fb1af37cafbb53382c8d6ef25fa652c2b",
+      "validation": "61ce84d688cedeb2e28f8a89971d7000e2ddf1c86c667a876e80e81b28902ac0"
+    },
+    "sizes": {
+      "train": 8929,
+      "validation": 1116
+    }
+  },
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  }
+}

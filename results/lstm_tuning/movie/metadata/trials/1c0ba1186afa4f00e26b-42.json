@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 512,
+    "embedding_dim": 64,
+    "lstm_units": 128,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "1c0ba1186afa4f00e26b",
+  "trial_id": "1c0ba1186afa4f00e26b-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8930853062758362,
+  "Precision": 0.876984126984127,
+  "Recall": 0.9142534787514103,
+  "F1-score": 0.8952310808322592,
+  "Macro Precision": 0.8937861811391223,
+  "Macro Recall": 0.8931012042649278,
+  "Macro F1": 0.8930404397063656,
+  "ROC-AUC": 0.958254276953112,
+  "loss": 0.2618558406829834,
+  "seconds": 58.46785208099982,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 3298945,
+  "checkpoint_hash": "2cb6be25c88e29aacc2e021bb523e0ea602babbb5326ce316164acb31a200f63",
+  "history_hash": "b0edb0da7eb673f13daa89b1e517d31b172063a8ac32ae4a85cd0378b4b0c53d"
+}

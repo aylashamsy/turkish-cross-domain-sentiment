@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 75000,
+    "max_sequence_length": 256,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 75000,
+  "vocabulary_hash": "e3c5abea8ef5c96a2ef653b2697a0f9be05fbda0eee8cf972801bb6cce4f023f",
+  "config_id": "78110f7d11d17206a61b",
+  "trial_id": "78110f7d11d17206a61b-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8930853062758362,
+  "Precision": 0.8692579505300353,
+  "Recall": 0.9251598345242572,
+  "F1-score": 0.8963381308070687,
+  "Macro Precision": 0.8947012064046644,
+  "Macro Recall": 0.893109395294423,
+  "Macro F1": 0.8929799286431076,
+  "ROC-AUC": 0.9579424529337089,
+  "loss": 0.2644258737564087,
+  "seconds": 61.90672199699998,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 9649473,
+  "checkpoint_hash": "468123720bb67837a9a16fb4d43563cb465e284520cfd0a758e9e3c8b1c8cce6",
+  "history_hash": "d0a03a0f7e0dde9af365fdd10f592fa40c9ae08719f533f7b30e3bf58813a708"
+}

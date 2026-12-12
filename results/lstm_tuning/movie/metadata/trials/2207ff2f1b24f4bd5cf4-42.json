@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 75000,
+    "max_sequence_length": 512,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 75000,
+  "vocabulary_hash": "e3c5abea8ef5c96a2ef653b2697a0f9be05fbda0eee8cf972801bb6cce4f023f",
+  "config_id": "2207ff2f1b24f4bd5cf4",
+  "trial_id": "2207ff2f1b24f4bd5cf4-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8887636226982337,
+  "Precision": 0.8904420098224405,
+  "Recall": 0.8864234674689733,
+  "F1-score": 0.8884281944967961,
+  "Macro Precision": 0.888772406780379,
+  "Macro Recall": 0.8887618651652038,
+  "Macro F1": 0.8887626172933587,
+  "ROC-AUC": 0.9531070622632634,
+  "loss": 0.28079622983932495,
+  "seconds": 75.28808965600001,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 9649473,
+  "checkpoint_hash": "329b5754510b162bf7ae25a03bbef7a5fe6f2cc3f847a6ca53af5a6d91916869",
+  "history_hash": "8b331988fee32123c76339df3f27555ce6ce7dc55c54d16d1d9125eb94a1a558"
+}

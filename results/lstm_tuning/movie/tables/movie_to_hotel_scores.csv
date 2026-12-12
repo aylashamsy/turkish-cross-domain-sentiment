@@ -1,0 +1,2 @@
+Model,Source Domain,Target Domain,Experiment Type,Partition,Evaluation Samples,Vocabulary Size,Accuracy,Precision,Recall,F1-score,Macro Precision,Macro Recall,Macro F1,ROC-AUC,Weighted F1,Loss
+Optimized LSTM,Movie,Hotel,Cross-domain,Test,1117,50000,0.855863921217547,0.9454545454545454,0.7522603978300181,0.837865055387714,0.8715455888277158,0.8548536031703282,0.8540654849863631,0.9538622343631771,0.8542250236842908,0.3439050614833832

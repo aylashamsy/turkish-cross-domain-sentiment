@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 20000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 20000,
+  "vocabulary_hash": "90d32557896e20f559ce52bbaeff1c53760bd5733cf12bf4122f3adf85239670",
+  "config_id": "73f494f4acae5f79cdaa",
+  "trial_id": "73f494f4acae5f79cdaa-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8853814355505449,
+  "Precision": 0.8634267470734303,
+  "Recall": 0.9153817224520496,
+  "F1-score": 0.8886454910551296,
+  "Macro Precision": 0.8867673088143819,
+  "Macro Recall": 0.8854039667461149,
+  "Macro F1": 0.885282869414518,
+  "ROC-AUC": 0.9566324531130646,
+  "loss": 0.2695161998271942,
+  "seconds": 37.10638178900001,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 2609473,
+  "checkpoint_hash": "a8d76c51540527365a72103abec57e57b99e0f155ce2722f20b51d7116c838ec",
+  "history_hash": "dfa87a6ad46a99f2f810ba306962ef4ae27e5901c17f9463f812926a0941463e"
+}

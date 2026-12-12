@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 512,
+    "embedding_dim": 32,
+    "lstm_units": 32,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "c15963c726d09affa63e",
+  "trial_id": "c15963c726d09affa63e-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8891394212701992,
+  "Precision": 0.8852886405959032,
+  "Recall": 0.8939450921399023,
+  "F1-score": 0.8895958083832335,
+  "Macro Precision": 0.8891744681932872,
+  "Macro Recall": 0.8891430304860233,
+  "Macro F1": 0.8891375268331262,
+  "ROC-AUC": 0.9580143362787616,
+  "loss": 0.26226386427879333,
+  "seconds": 44.13981244500019,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1608353,
+  "checkpoint_hash": "1148c77d61bc374cdb3700b7d194b496f591c8c3d057b0828308d4af84c475ad",
+  "history_hash": "2eb365bc13704585051a35d8de8fd5536ff904d9691701da4be56f04bb207071"
+}

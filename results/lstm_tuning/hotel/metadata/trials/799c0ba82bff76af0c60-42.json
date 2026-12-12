@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "17659ac564675709ff2ed53fccffacb628b8c5e5014e13b860b4f53a294fafaa",
+  "config_id": "799c0ba82bff76af0c60",
+  "trial_id": "799c0ba82bff76af0c60-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.9453405017921147,
+  "Precision": 0.9658444022770398,
+  "Recall": 0.9221014492753623,
+  "F1-score": 0.943466172381835,
+  "Macro Precision": 0.946419654449216,
+  "Macro Recall": 0.9450932778291705,
+  "Macro F1": 0.9452803541874484,
+  "ROC-AUC": 0.9855779113989105,
+  "loss": 0.15677164494991302,
+  "seconds": 13.871922122000797,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 3889473,
+  "checkpoint_hash": "2cca442a2aba57b643bce4e22938954d520baef9e63909b425f7310152f2dbb1",
+  "history_hash": "9c06123d1e9df632c729e425c400d8184c35d77e3302f38a4da517d91edb0b87"
+}

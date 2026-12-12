@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 512,
+    "embedding_dim": 128,
+    "lstm_units": 32,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "17659ac564675709ff2ed53fccffacb628b8c5e5014e13b860b4f53a294fafaa",
+  "config_id": "a17cf0d10537e083cb06",
+  "trial_id": "a17cf0d10537e083cb06-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.9507168458781362,
+  "Precision": 0.9542961608775137,
+  "Recall": 0.9456521739130435,
+  "F1-score": 0.9499545040946314,
+  "Macro Precision": 0.9507860417744335,
+  "Macro Recall": 0.9506629663891458,
+  "Macro F1": 0.9507054073871215,
+  "ROC-AUC": 0.984180671189228,
+  "loss": 0.1577756255865097,
+  "seconds": 20.325334610000027,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 3860641,
+  "checkpoint_hash": "aa9c1400eea11d36f6104ac3b414a273123254e4639d8cae880f52534f13aaa0",
+  "history_hash": "5fb3a0dfa5829c4725d0d5ff7de36116ad0388f35a608a84a591752c5c4679ab"
+}

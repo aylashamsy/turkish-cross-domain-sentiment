@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 2026,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "ab513ccd0ad75f7e5485",
+  "trial_id": "ab513ccd0ad75f7e5485-2026",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8953400977076287,
+  "Precision": 0.9026819923371647,
+  "Recall": 0.8860473862354269,
+  "F1-score": 0.8942873410514329,
+  "Macro Precision": 0.8954781643101752,
+  "Macro Recall": 0.8953331185777209,
+  "Macro F1": 0.8953297170373444,
+  "ROC-AUC": 0.9590990827882886,
+  "loss": 0.26186197996139526,
+  "seconds": 44.45680648199959,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 6449473,
+  "checkpoint_hash": "1e358c403119fdbc05dee36b8cfacf21e2a31b862392711191b812bffe89d6ef",
+  "history_hash": "7d61db7d4da2a56ec54cce7178a61c780cc4880c1497f71bab7b65f07dc8fc52"
+}

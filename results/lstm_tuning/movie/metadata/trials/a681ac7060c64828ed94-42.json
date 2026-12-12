@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 10000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 10000,
+  "vocabulary_hash": "36b14f586a137081646d0626086df2b251b423b5dfcb4eaf68f54029d2930a36",
+  "config_id": "a681ac7060c64828ed94",
+  "trial_id": "a681ac7060c64828ed94-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.884629838406614,
+  "Precision": 0.8690003608805486,
+  "Recall": 0.905603610379842,
+  "F1-score": 0.8869244935543278,
+  "Macro Precision": 0.8853037868691257,
+  "Macro Recall": 0.8846455903945774,
+  "Macro F1": 0.8845823081503899,
+  "ROC-AUC": 0.9549496202257419,
+  "loss": 0.27364110946655273,
+  "seconds": 36.733079852999936,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1329473,
+  "checkpoint_hash": "46c44564dbc3453cd3b5678ac91d829b2c3a5f4ab28ad12845fd3ff27e962ea7",
+  "history_hash": "37fb77409279c4dda95a55a3092eb66a8ab3d33427a8cf4943d8712668acbcc1"
+}

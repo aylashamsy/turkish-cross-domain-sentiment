@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 512,
+    "embedding_dim": 64,
+    "lstm_units": 32,
+    "dropout_rate": 0.2,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "17659ac564675709ff2ed53fccffacb628b8c5e5014e13b860b4f53a294fafaa",
+  "config_id": "b69454c7a4f84a311dec",
+  "trial_id": "b69454c7a4f84a311dec-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.9471326164874552,
+  "Precision": 0.9362831858407079,
+  "Recall": 0.9583333333333334,
+  "F1-score": 0.9471799462846912,
+  "Macro Precision": 0.9472704495446733,
+  "Macro Recall": 0.9472517730496455,
+  "Macro F1": 0.9471325740392066,
+  "ROC-AUC": 0.9827480984684963,
+  "loss": 0.16414937376976013,
+  "seconds": 50.420646012999896,
+  "best_epoch": 11,
+  "completed_epochs": 14,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1932449,
+  "checkpoint_hash": "0319fa8b49631d7b3450446b4d18b0414c5392b412b302fd2120a03ee12ca653",
+  "history_hash": "85bb5b4bdd6b6dad37dbea5d5580e858ff1802b421066804aeaf3c7f42f0840b"
+}

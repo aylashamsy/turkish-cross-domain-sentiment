@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 512,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.5,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "2ef40d6a3a848ffcbf5f",
+  "trial_id": "2ef40d6a3a848ffcbf5f-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8919579105599399,
+  "Precision": 0.8681978798586573,
+  "Recall": 0.9240315908236179,
+  "F1-score": 0.8952450355255966,
+  "Macro Precision": 0.8935692449052516,
+  "Macro Recall": 0.8919819989416624,
+  "Macro F1": 0.8918514217395199,
+  "ROC-AUC": 0.9579671672468411,
+  "loss": 0.2659097909927368,
+  "seconds": 59.54149902200015,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 6449473,
+  "checkpoint_hash": "8ed27793bb9ffb5248f55e9f62aaff5ae3d7e2a2a462c98c8d8779fc36b3d3a9",
+  "history_hash": "ab2b6a27427528e5cdf6bd4c8631bff123f66010008bdcad8fd4e3d868b4f143"
+}

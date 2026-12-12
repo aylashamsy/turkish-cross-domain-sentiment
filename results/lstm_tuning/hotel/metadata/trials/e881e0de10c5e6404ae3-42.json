@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 10000,
+    "max_sequence_length": 64,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 10000,
+  "vocabulary_hash": "47cdd4eceb193fe03f8fb80369d7007ab80bf35c6fb53764dd34b2a4361a1abc",
+  "config_id": "e881e0de10c5e6404ae3",
+  "trial_id": "e881e0de10c5e6404ae3-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.9354838709677419,
+  "Precision": 0.9240282685512368,
+  "Recall": 0.947463768115942,
+  "F1-score": 0.9355992844364938,
+  "Macro Precision": 0.935650497911982,
+  "Macro Recall": 0.9356113166820845,
+  "Macro F1": 0.9354836637622326,
+  "ROC-AUC": 0.9809043838010073,
+  "loss": 0.1801079958677292,
+  "seconds": 9.863420666999446,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1329473,
+  "checkpoint_hash": "70726d0f223ed5e3bc23b3cee0ee060bc6532c7c912e8dcf33e00cdc48a9b292",
+  "history_hash": "d98f51eedaaef40385539b610864af549f49aa36feb189b2eb69a329b27b5da5"
+}

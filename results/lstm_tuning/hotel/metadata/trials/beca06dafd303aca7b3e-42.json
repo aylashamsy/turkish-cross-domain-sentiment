@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 512,
+    "embedding_dim": 64,
+    "lstm_units": 32,
+    "dropout_rate": 0.2,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "17659ac564675709ff2ed53fccffacb628b8c5e5014e13b860b4f53a294fafaa",
+  "config_id": "beca06dafd303aca7b3e",
+  "trial_id": "beca06dafd303aca7b3e-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.953405017921147,
+  "Precision": 0.9578754578754579,
+  "Recall": 0.947463768115942,
+  "F1-score": 0.9526411657559198,
+  "Macro Precision": 0.9534991324465009,
+  "Macro Recall": 0.9533418131359852,
+  "Macro F1": 0.9533928932836037,
+  "ROC-AUC": 0.9842930928152945,
+  "loss": 0.14547039568424225,
+  "seconds": 18.145216593999976,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1932449,
+  "checkpoint_hash": "ce47072e6fa8e6f929e673d4071fb08ffe88275aacea118454d954857563dff9",
+  "history_hash": "ff03e19d18cbaf32eb6688513f28d465a7e88d3cd20120df8cd04afffff3eeee"
+}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 123,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 512,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.2,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.0005,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "83b5a3094ae3d753d762",
+  "trial_id": "83b5a3094ae3d753d762-123",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8970311912814731,
+  "Precision": 0.9099029126213592,
+  "Recall": 0.8811583301993231,
+  "F1-score": 0.8952999617883072,
+  "Macro Precision": 0.8974341647198533,
+  "Macro Recall": 0.8970192702442353,
+  "Macro F1": 0.8970030308017322,
+  "ROC-AUC": 0.9595984531382022,
+  "loss": 0.2594784200191498,
+  "seconds": 53.58142412400002,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 6449473,
+  "checkpoint_hash": "35861efc4fe4d778473520cb81bbb4e6d90d1a189c01b82b93067a47ebae0b53",
+  "history_hash": "e8a3b6d769a23bb8de37ad52914ff3e2cb504a84db3db682d6661a77527624db"
+}

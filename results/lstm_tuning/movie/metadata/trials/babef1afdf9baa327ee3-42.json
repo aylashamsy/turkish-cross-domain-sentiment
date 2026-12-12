@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 50000,
+    "max_sequence_length": 512,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.2,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 32,
+    "max_epochs": 15,
+    "learning_rate": 0.0005,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 50000,
+  "vocabulary_hash": "dd742314ee5a27acedf2444451559ecd5f38a6e5becec590f7684fb1b28221ab",
+  "config_id": "babef1afdf9baa327ee3",
+  "trial_id": "babef1afdf9baa327ee3-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8960916948515596,
+  "Precision": 0.8871323529411764,
+  "Recall": 0.9074840165475743,
+  "F1-score": 0.8971927867633389,
+  "Macro Precision": 0.8962948467242393,
+  "Macro Recall": 0.8961002508573395,
+  "Macro F1": 0.8960797741983836,
+  "ROC-AUC": 0.9588242596262604,
+  "loss": 0.2598218321800232,
+  "seconds": 89.90594952899983,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 6449473,
+  "checkpoint_hash": "8796d7deae93a4a7d31716d0af65846303f31e5a1984c0bfa50d836298a1507b",
+  "history_hash": "8433dd854079e0ce7359f6be7c8e2db7bd1f7f750b86018b5befdb8156ebab30"
+}

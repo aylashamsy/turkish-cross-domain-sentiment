@@ -1,0 +1,14 @@
+{
+  "stage": "B",
+  "pending": [],
+  "candidates": [
+    "33eef5fb9e8be30398c8-42",
+    "05a8116518c253c1c8b6-42",
+    "799c0ba82bff76af0c60-42",
+    "b39f0cc4da53cd498ebd-42",
+    "ecd290d8a92759120881-42",
+    "742e2a9f844941bd8899-42"
+  ],
+  "status": "completed",
+  "selected": "33eef5fb9e8be30398c8-42"
+}

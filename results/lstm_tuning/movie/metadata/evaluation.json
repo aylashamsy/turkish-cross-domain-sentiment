@@ -1,0 +1,90 @@
+{
+  "selection": {
+    "trial_id": "83b5a3094ae3d753d762-42",
+    "config": {
+      "model_name": "movie_lstm",
+      "source_domain": "Movie",
+      "random_seed": 42,
+      "max_vocabulary_size": 50000,
+      "max_sequence_length": 512,
+      "embedding_dim": 128,
+      "lstm_units": 64,
+      "dropout_rate": 0.2,
+      "mask_zero": true,
+      "return_sequences": false,
+      "standardize": null,
+      "split": "whitespace",
+      "batch_size": 64,
+      "max_epochs": 15,
+      "learning_rate": 0.0005,
+      "optimizer": "Adam",
+      "loss": "BinaryCrossentropy",
+      "early_stopping_patience": 3,
+      "monitor": "val_loss",
+      "classification_threshold": 0.5,
+      "mode": "min",
+      "actual_vocabulary_size": 50000,
+      "config_id": "83b5a3094ae3d753d762"
+    },
+    "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+    "model_hash": "c548d2b3a57ffac1d87562cfb18a6e68b549e42accc43c4886c8bd84c3c7c752"
+  },
+  "targets": {
+    "Movie": {
+      "state": "completed",
+      "fingerprint": "db69b951253125148094f1d27fdbc019775d5698aed264f0cbfffc061a67fc67",
+      "artifacts": {
+        "tables/movie_to_movie_report.txt": "ed30362930494b182d6ee97b353c34f6e67af50d80c03dc1a08ac38e59ff1494",
+        "tables/movie_to_movie_scores.csv": "47dbb3019f3d7f83c9b0662dc09267df3edcdaa0793fc859c553d6c8d782e708",
+        "predictions/movie_to_movie.csv": "4defeb5f38cf895b0dff2cf7c9e83c9e5d327aba9beae37921090eec93555591",
+        "tables/movie_to_movie_counts.csv": "7b198e8a2d1715fa13209b26535b7ec9638cc7e3e1e8cdff03fdb02baf50a7ad",
+        "tables/movie_to_movie_percent.csv": "5701ee10f499804ad31bdc451e48b83a75e03f8b786457ea8886e4366c63d521"
+      },
+      "runtime": {
+        "environment": {
+          "platform": "Google Colab",
+          "python": "3.13.18",
+          "tensorflow": "2.21.0",
+          "keras": "3.15.1",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "scikit_learn": "1.6.1",
+          "gpu": [
+            "Tesla T4"
+          ]
+        },
+        "branch": "feature/day7-lstm-tuning",
+        "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+        "git_status": ""
+      }
+    },
+    "Hotel": {
+      "state": "completed",
+      "fingerprint": "21742c56ffb1ee9ccfd45c8b0af045beca2f7b115edcf24b5be5c6701e706686",
+      "artifacts": {
+        "tables/movie_to_hotel_report.txt": "2845ec93ec1de8842afb1bf00daaab45d2980152fe8b503a91c6fc7a550a4ca7",
+        "tables/movie_to_hotel_scores.csv": "c7ca6d7fb18ca318899b1c09497f8c15f7900e632b030313adebea7e784a979d",
+        "predictions/movie_to_hotel.csv": "11fbb27da423273d319302a5b434c34589841674569f9ec7a702a9420f3ef3fb",
+        "tables/movie_to_hotel_counts.csv": "cd86888069f1b8a63fbb2ea6bd226352e4aeaaeff3c55a2cba587e5e1a0c2a09",
+        "tables/movie_to_hotel_percent.csv": "bd291c08d24ec724809339b7afd7955d8ddf7ff60f2bf1d43896de8efbda0bb5"
+      },
+      "runtime": {
+        "environment": {
+          "platform": "Google Colab",
+          "python": "3.13.18",
+          "tensorflow": "2.21.0",
+          "keras": "3.15.1",
+          "numpy": "2.4.6",
+          "pandas": "2.2.3",
+          "scikit_learn": "1.6.1",
+          "gpu": [
+            "Tesla T4"
+          ]
+        },
+        "branch": "feature/day7-lstm-tuning",
+        "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+        "git_status": ""
+      }
+    }
+  }
+}

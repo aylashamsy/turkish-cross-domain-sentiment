@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "movie_lstm",
+    "source_domain": "Movie",
+    "random_seed": 42,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "517f52ad7f2eaad622b49dd7f06fff9b391c6bfb938dfac7cd2bfe731757fb20",
+  "config_id": "9a684bbf691044105aba",
+  "trial_id": "9a684bbf691044105aba-42",
+  "identity": "225d0440bbc358555e2b845e026ad785bcc5100fdc8c4c65a9c695038c169989",
+  "Accuracy": 0.8887636226982337,
+  "Precision": 0.8803827751196173,
+  "Recall": 0.8995863106430989,
+  "F1-score": 0.8898809523809523,
+  "Macro Precision": 0.8889437867920543,
+  "Macro Recall": 0.8887717508904567,
+  "Macro F1": 0.8887521694326933,
+  "ROC-AUC": 0.95697577022863,
+  "loss": 0.26769882440567017,
+  "seconds": 39.429367318999994,
+  "best_epoch": 1,
+  "completed_epochs": 4,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 3889473,
+  "checkpoint_hash": "cfd67b81a4fdf36c4f97ffa6bb51869b7568284be363a613c0d5c3d6cc2f9015",
+  "history_hash": "ab356d45361ec13a41556376b0b27cb3a514ee3e00313a285e7a647d652e5e90"
+}

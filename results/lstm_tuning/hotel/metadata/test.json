@@ -1,0 +1,59 @@
+{
+  "selection": {
+    "trial_id": "eba492d6bb1d7c86bf89-42",
+    "config": {
+      "model_name": "hotel_lstm",
+      "source_domain": "Hotel",
+      "random_seed": 42,
+      "max_vocabulary_size": 30000,
+      "max_sequence_length": 512,
+      "embedding_dim": 64,
+      "lstm_units": 32,
+      "dropout_rate": 0.5,
+      "mask_zero": true,
+      "return_sequences": false,
+      "standardize": null,
+      "split": "whitespace",
+      "batch_size": 64,
+      "max_epochs": 15,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "loss": "BinaryCrossentropy",
+      "early_stopping_patience": 3,
+      "monitor": "val_loss",
+      "classification_threshold": 0.5,
+      "mode": "min",
+      "actual_vocabulary_size": 30000,
+      "config_id": "eba492d6bb1d7c86bf89"
+    },
+    "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+    "model_hash": "12899665d958e13fd7de138895f6500076fe82ee0aa5fbda0c5dec3559f11a10"
+  },
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": ""
+  },
+  "table_hash": "08c4f0ec651fceac774d6c408c04665c4f28b89cf182e9db16f67f9bf0f1d857",
+  "figure_hash": "e52e189bab58be31fa2ec0660c7067c3dc35c917ea559423ff0f655100fc983c",
+  "sizes": {
+    "Movie": 5323,
+    "Hotel": 1117
+  },
+  "fingerprints": {
+    "Movie": "db69b951253125148094f1d27fdbc019775d5698aed264f0cbfffc061a67fc67",
+    "Hotel": "21742c56ffb1ee9ccfd45c8b0af045beca2f7b115edcf24b5be5c6701e706686"
+  }
+}

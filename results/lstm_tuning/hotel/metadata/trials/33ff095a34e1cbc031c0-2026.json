@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 2026,
+    "max_vocabulary_size": 30000,
+    "max_sequence_length": 512,
+    "embedding_dim": 64,
+    "lstm_units": 32,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 30000,
+  "vocabulary_hash": "17659ac564675709ff2ed53fccffacb628b8c5e5014e13b860b4f53a294fafaa",
+  "config_id": "33ff095a34e1cbc031c0",
+  "trial_id": "33ff095a34e1cbc031c0-2026",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.946236559139785,
+  "Precision": 0.9330985915492958,
+  "Recall": 0.9601449275362319,
+  "F1-score": 0.9464285714285714,
+  "Macro Precision": 0.946476303073918,
+  "Macro Recall": 0.9463845205057047,
+  "Macro F1": 0.9462358684480987,
+  "ROC-AUC": 0.9829440333024977,
+  "loss": 0.17089101672172546,
+  "seconds": 29.968463983999754,
+  "best_epoch": 5,
+  "completed_epochs": 8,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1932449,
+  "checkpoint_hash": "d72fa451beef2a40d44ae8982366e31bdd2ac8dd44b8d7b89d211e1fddb52d1e",
+  "history_hash": "52f2bce971b48ce45103b9dfcf23403a3914ff96b48ca7d918a9b261e57281eb"
+}

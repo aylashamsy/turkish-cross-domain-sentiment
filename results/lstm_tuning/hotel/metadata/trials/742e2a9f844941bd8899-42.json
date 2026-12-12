@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 100000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 87697,
+  "vocabulary_hash": "b38f8e47cdfc4897ab9fdbd2f51d005fa5a2afbdb9fc913d989d4203595c75b7",
+  "config_id": "742e2a9f844941bd8899",
+  "trial_id": "742e2a9f844941bd8899-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.9435483870967742,
+  "Precision": 0.9405405405405406,
+  "Recall": 0.9456521739130435,
+  "F1-score": 0.943089430894309,
+  "Macro Precision": 0.9435323023558317,
+  "Macro Recall": 0.9435707678075855,
+  "Macro F1": 0.9435447154471545,
+  "ROC-AUC": 0.9860147497173399,
+  "loss": 0.15208667516708374,
+  "seconds": 19.090562772999874,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 11274689,
+  "checkpoint_hash": "493a9a10391d2b72790fc64091f7e064f5953ddbd355d736a7331db4d39d2eb8",
+  "history_hash": "42acbcf7770f647540850264dcbfa1fb0321faad7cde65134581d02a2d9b570f"
+}

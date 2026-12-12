@@ -1,0 +1,68 @@
+{
+  "config": {
+    "model_name": "hotel_lstm",
+    "source_domain": "Hotel",
+    "random_seed": 42,
+    "max_vocabulary_size": 10000,
+    "max_sequence_length": 128,
+    "embedding_dim": 128,
+    "lstm_units": 64,
+    "dropout_rate": 0.3,
+    "mask_zero": true,
+    "return_sequences": false,
+    "standardize": null,
+    "split": "whitespace",
+    "batch_size": 64,
+    "max_epochs": 15,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "BinaryCrossentropy",
+    "early_stopping_patience": 3,
+    "monitor": "val_loss",
+    "classification_threshold": 0.5,
+    "mode": "min"
+  },
+  "actual_vocabulary_size": 10000,
+  "vocabulary_hash": "47cdd4eceb193fe03f8fb80369d7007ab80bf35c6fb53764dd34b2a4361a1abc",
+  "config_id": "33eef5fb9e8be30398c8",
+  "trial_id": "33eef5fb9e8be30398c8-42",
+  "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+  "Accuracy": 0.953405017921147,
+  "Precision": 0.9612546125461254,
+  "Recall": 0.9438405797101449,
+  "F1-score": 0.9524680073126143,
+  "Macro Precision": 0.9536238219525053,
+  "Macro Recall": 0.9533032685784767,
+  "Macro F1": 0.9533869034805602,
+  "ROC-AUC": 0.984572540857231,
+  "loss": 0.1526368260383606,
+  "seconds": 13.464085882999825,
+  "best_epoch": 2,
+  "completed_epochs": 5,
+  "runtime": {
+    "environment": {
+      "platform": "Google Colab",
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.6.1",
+      "gpu": [
+        "Tesla T4"
+      ]
+    },
+    "branch": "feature/day7-lstm-tuning",
+    "commit": "cd82718b4e084d0b2215d4ff4285e5d11ab780ee",
+    "git_status": "",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "gpu": [
+      "Tesla T4"
+    ]
+  },
+  "status": "completed",
+  "parameters": 1329473,
+  "checkpoint_hash": "7c56d9e94b8586037a3758e17f146dcb103a2e7578afd0062c8c6d8f7b2ec235",
+  "history_hash": "a4c8b42e3831f72ca45ffdee5ac5bac3fc0fa56c0ed1f9e9cac37dbc53580d35"
+}
