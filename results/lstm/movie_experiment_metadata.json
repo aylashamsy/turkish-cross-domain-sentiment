@@ -1,0 +1,22 @@
+{
+    "model_name": "movie_lstm",
+    "training_samples": 42576,
+    "validation_samples": 5322,
+    "movie_test_samples": 5323,
+    "hotel_test_samples": 1117,
+    "completed_epochs": 4,
+    "best_epoch": 1,
+    "best_validation_loss": 0.2616802155971527,
+    "training_time_seconds": 61.93489150999994,
+    "trainable_parameters": 6449473,
+    "environment": {
+        "platform": "Google Colab",
+        "gpu": "NVIDIA Tesla T4",
+        "python": "3.13.18",
+        "tensorflow": "2.21.0",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1"
+    },
+    "source_commit": "beb17e1d306e2925f8d0d513e89b9d30d9d8a5bc"
+}
