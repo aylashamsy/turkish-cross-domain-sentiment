@@ -1,0 +1,14 @@
+{
+  "protocol": "day8-v1",
+  "direction": "movie_to_hotel",
+  "budget": 0,
+  "evaluate_test": false,
+  "strategies": ["head_only", "partial", "full"],
+  "learning_rates": [0.00001, 0.0001, 0.0005],
+  "scratch_rates": [0.0001, 0.0005, 0.001],
+  "ratios": [0.01, 0.05, 0.1, 0.25, 0.5, 1.0],
+  "seeds": [42, 123, 2026],
+  "batch_size": 64,
+  "max_epochs": 15,
+  "patience": 3
+}
