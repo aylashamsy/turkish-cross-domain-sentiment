@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "direction": "hotel_to_movie",
+    "config": {
+      "protocol": "day8-v1",
+      "strategies": [
+        "head_only",
+        "partial",
+        "full"
+      ],
+      "learning_rates": [
+        1e-05,
+        0.0001,
+        0.0005
+      ],
+      "scratch_rates": [
+        0.0001,
+        0.0005,
+        0.001
+      ],
+      "ratios": [
+        0.01,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "batch_size": 64,
+      "max_epochs": 15,
+      "patience": 3
+    },
+    "source": {
+      "trial_id": "eba492d6bb1d7c86bf89-42",
+      "config": {
+        "model_name": "hotel_lstm",
+        "source_domain": "Hotel",
+        "random_seed": 42,
+        "max_vocabulary_size": 30000,
+        "max_sequence_length": 512,
+        "embedding_dim": 64,
+        "lstm_units": 32,
+        "dropout_rate": 0.5,
+        "mask_zero": true,
+        "return_sequences": false,
+        "standardize": null,
+        "split": "whitespace",
+        "batch_size": 64,
+        "max_epochs": 15,
+        "learning_rate": 0.001,
+        "optimizer": "Adam",
+        "loss": "BinaryCrossentropy",
+        "early_stopping_patience": 3,
+        "monitor": "val_loss",
+        "classification_threshold": 0.5,
+        "mode": "min",
+        "actual_vocabulary_size": 30000,
+        "config_id": "eba492d6bb1d7c86bf89"
+      },
+      "identity": "67e5197de051f17719e847c72d1e7bc87ac4f38d0cdb1333ebd4d3fd56b7bd7a",
+      "model_hash": "12899665d958e13fd7de138895f6500076fe82ee0aa5fbda0c5dec3559f11a10"
+    },
+    "vocabulary": "4859bf729fd306f465e3deb398a0e91f539fa5a1dc923c7f011646e72952aaed",
+    "implementation": "50398b862dbbae8ff0988cdd131500a16aa84a894aa8d5e591d0d1e72127f64f",
+    "environment": {
+      "python": "3.13.18",
+      "tensorflow": "2.21.0",
+      "keras": "3.15.1",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "sklearn": "1.6.1",
+      "devices": [
+        "/physical_device:CPU:0",
+        "Tesla T4"
+      ]
+    },
+    "environment_hash": "fb2510b14e7fd01930a83180463a4e97973d0f26c4e1392a9e57cc8e6d92f544",
+    "config_hash": "7a3b1c62606858e95599d3b01d6ffb04d670d7665d30bb1a81acf4ed79710e85",
+    "datasets": {
+      "movie_train": "304093ee461cf0aafc1efd9c827c198d3b0aafaa06c84040108afb7e4e42693d",
+      "movie_validation": "13d198501ead3fb052d02b3ba72f3b09ed3b935153b206a12b6ec157c0504c2f",
+      "movie_test": "51cacc07aa275b42fe1d0d8fa8dedacf49ed98d4efe8fd0b611d276f63ad657d",
+      "hotel_train": "0c027a0bb0dfd71e90d13eaf105bcb0d9c9c8df1bcedea8177eb92ca02ce5bfb",
+      "hotel_validation": "53a74b0c5f13b186b40546c8012cafb906a750c58343f0d5f3ab137c1ab471de",
+      "hotel_test": "0f81d1bf62d4e2eed25b2008cdd6bdd1c8e6fb67f4d79288ea393541a1e68a81"
+    }
+  },
+  "run_id": "658a1e41e0e8a507fefe997287065188900b269254c63206d63fa8c5c3db0125"
+}

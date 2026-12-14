@@ -1,0 +1,13 @@
+{
+  "confusion": [
+    [
+      1802,
+      862
+    ],
+    [
+      753,
+      1906
+    ]
+  ],
+  "report": "              precision    recall  f1-score   support\n\n    Negative     0.7053    0.6764    0.6906      2664\n    Positive     0.6886    0.7168    0.7024      2659\n\n    accuracy                         0.6966      5323\n   macro avg     0.6969    0.6966    0.6965      5323\nweighted avg     0.6969    0.6966    0.6965      5323\n"
+}

@@ -1,0 +1,46 @@
+{
+  "strategy": "partial",
+  "rate": 0.0001,
+  "seed": 42,
+  "ratio": 0.1,
+  "config_id": "54b094e8edd59ac9",
+  "run_id": "658a1e41e0e8a507fefe997287065188900b269254c63206d63fa8c5c3db0125",
+  "subset": "873270fe3dd8ab7217bdf45829b63c675a7ef1340b83cd0198cf5ca6b4f6d219",
+  "samples": 4258,
+  "positive": 2127,
+  "negative": 2131,
+  "Accuracy": 0.7102593010146562,
+  "Precision": 0.7018431514275388,
+  "Recall": 0.7303497555471982,
+  "F1-score": 0.7158127534095098,
+  "Macro Precision": 0.7106084641677812,
+  "Macro Recall": 0.7102743896023636,
+  "Macro F1": 0.7101486151102743,
+  "Weighted F1": 0.7101443579601057,
+  "ROC-AUC": 0.7761972072261263,
+  "Loss": 0.5687131285667419,
+  "weight_changes": {
+    "Embedding": {
+      "trainable": false,
+      "changed": false
+    },
+    "LSTM": {
+      "trainable": true,
+      "changed": true
+    },
+    "Dense": {
+      "trainable": true,
+      "changed": true
+    }
+  },
+  "trainable": 12449,
+  "total": 1932449,
+  "frozen": 1920000,
+  "seconds": 32.28890226400017,
+  "best_epoch": 15,
+  "epochs": 15,
+  "trial_id": "f7faf072dcef38c553117bb1",
+  "checkpoint": "bb35c2db1a4039ddd338e41b901773316f71b39464e564bcd3e4245fc833ebbb",
+  "history": "ab573a8b2cb89baff6bfe21f996f6c826158d6c34ad38366b60a9ed7ae8d0de0",
+  "signature": "af67a8c591197b7bdb44dd94b8bf9740197f7996d9ad357550d0d046184d2db5"
+}
