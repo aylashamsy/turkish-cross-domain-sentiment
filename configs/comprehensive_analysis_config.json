@@ -1,0 +1,15 @@
+{
+  "protocol": "day9-exploratory-v1",
+  "primary_seed": 42,
+  "reference_ratio": 0.1,
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 42,
+  "alpha": 0.05,
+  "manual_per_category": 10,
+  "small_bin": 30,
+  "association_replicates": 500,
+  "high_confidence": 0.90,
+  "low_confidence_below": 0.60,
+  "full_score_fractions": [0.90, 0.95, 0.99, 1.0],
+  "annotation_categories": ["Negation", "Sarcasm or irony", "Mixed sentiment", "Domain-specific vocabulary", "Ambiguous sentiment", "Informal language or spelling", "Long contextual dependency", "Possible label ambiguity", "Other", "Unclear"]
+}
