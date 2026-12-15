@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={unit,text width=23mm,minimum height=11mm}]
+\node[box,source] (a) at (0,0) {Source mapping\\source weights};
+\node[box,source] (b) at (0,-14) {Source mapping\\random weights};
+\node[box,target] (c) at (0,-28) {Target mapping\\own architecture};
+\node[box] (d) at (30,-7) {Same target\\training IDs};
+\node[box] (e) at (30,-28) {Complete target\\training set};
+\node[box,source] (f) at (60,0) {Full fine-tuning};
+\node[box,source] (g) at (60,-14) {Matched scratch};
+\node[box,target] (h) at (60,-28) {Target-only\\optimization};
+\draw[link] (a.east)--(d.165);\draw[link] (b.east)--(d.195);
+\draw[link] (d.15)--(f.west);\draw[link] (d.-15)--(g.west);
+\draw[link] (c)--(e);\draw[link] (e)--(h);
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={unit,text width=21mm,minimum height=12mm}]
+\node[box,source] (a) at (0,0) {TextVectorization\\fixed ID map};
+\node[box] (b) at (29,0) {Token IDs\\length $L$};
+\node[box] (c) at (58,0) {Embedding\\$V\times d$};
+\node[box] (d) at (58,-19) {LSTM\\last state $\mathbf{h}$};
+\node[box] (e) at (29,-19) {Dropout\\training only};
+\node[box] (f) at (0,-19) {Dense, 1 unit\\sigmoid $p$};
+\node[box,target] (g) at (0,-36) {Binary label\\$\mathbf{1}[p>0.5]$};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g}{\draw[link] (\u)--(\v);}
+\draw[link,dashed] (b.south)--++(0,-3.5)-|([xshift=-6mm]d.north);
+\node[font=\footnotesize,anchor=west,text=deep] at (27,-35) {ID 0 masked, ID 1 unknown};
+\end{tikzpicture}

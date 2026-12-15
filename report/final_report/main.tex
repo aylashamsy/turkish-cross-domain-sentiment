@@ -1,0 +1,683 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,array,iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\else
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\graphicspath{{../../results/comprehensive_analysis/figures/}{../../results/eda/figures/}{../../results/qualitative_analysis/}}
+\definecolor{deep}{HTML}{193950}
+\definecolor{jade}{HTML}{10635C}
+\definecolor{ochre}{HTML}{8F4714}
+\tikzset{unit/.style={draw=deep!80,fill=deep!5,text=deep,align=center,
+  line width=.5pt,inner sep=1.5mm,font=\footnotesize},
+  source/.style={draw=jade,fill=jade!7,text=jade},
+  target/.style={draw=ochre,fill=ochre!7,text=ochre},
+  link/.style={-{Stealth[length=1.6mm,width=1.3mm]},draw=deep,line width=.55pt}}
+\newcommand{\mh}{M$\rightarrow$H}
+\newcommand{\hm}{H$\rightarrow$M}
+\newcommand{\mmov}{M$\rightarrow$M}
+\newcommand{\hhot}{H$\rightarrow$H}
+\newcommand{\mf}{macro F1}
+\newcommand{\tabstyle}{\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.02}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\urlstyle{same}
+\renewcommand{\dbltopfraction}{.89}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.08}
+\setcounter{dbltopnumber}{3}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{9pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{10pt plus 1pt minus 1pt}
+\setlength{\floatsep}{8pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{9pt plus 1pt minus 1pt}
+\begin{document}
+\title{Cross-Domain Sentiment Analysis of Turkish Reviews Using LSTM Networks}
+\author{\IEEEauthorblockN{Ayla Shamsi \qquad Taha Bugra Kucukenez}
+\IEEEauthorblockA{Department of Computer Engineering, Dokuz Eylul University\\Izmir, T\"urkiye}}
+\maketitle
+\begin{abstract}
+How useful is a Turkish sentiment classifier when the topic of the reviews changes? We evaluated logistic regression (LR) with term frequency--inverse document frequency features and long short-term memory (LSTM) networks on 64,383 movie and hotel reviews after filtering. Tuning on source validation data improved in-domain LSTM scores in both domains. The tuned models lost 4.45 macro F1 percentage points from movies to hotels and 24.80 in reverse without target training. Tuned LR led all four direct comparisons. We then compared full fine-tuning with random initialization under the same source vocabulary, architecture and target training subsets. At 1\% of target training data, fine-tuning gained 25.32 and 4.83 points, respectively, averaged over three seeds. Both methods also used the full labeled target validation set. Their difference narrowed and sometimes reversed as training data increased. Unequal source sizes and model capacities limit attribution of the directional gap. In these experiments, source weights offered the greatest benefit when target training examples were scarce.
+\end{abstract}
+\begin{IEEEkeywords}
+Cross-domain sentiment analysis, Turkish natural language processing, LSTM, domain shift, transfer learning, domain adaptation
+\end{IEEEkeywords}
+
+\section{Introduction}
+A movie reviewer might praise the cast but criticize the plot. A hotel guest might like the location but dislike the service. Binary sentiment classification reduces such judgments to one polarity. Even familiar words can change meaning across domains. A short running time and a short waiting time need not carry the same sentiment.
+
+Turkish suffixes encode case, possession, tense and negation. The forms \emph{beğendim} (I liked it) and \emph{beğenmedim} (I did not like it) share a stem but express opposite judgments. A whitespace tokenizer assigns them distinct entries. A change of domain introduces new stems and unfamiliar forms of familiar stems, making vocabulary coverage a potential constraint.
+
+In-domain evaluation tests a classifier on held-out reviews from its training population. Zero-shot evaluation changes the test domain without target training or target-based selection. We kept labels fixed and tested both directions because training collections differ in size, coverage and difficulty.
+
+We compared long short-term memory (LSTM) networks with logistic regression (LR) on term frequency--inverse document frequency (TF--IDF) features. A strong lexical baseline tests how much a recurrent model adds beyond weighted words and short phrases.
+
+Transfer learning reuses source information to help learning on a target. An adapted network may improve simply because it sees labeled target reviews. We therefore compared it both with its unchanged starting point and with a randomly initialized model given the same target training examples.
+
+\subsection{Research questions}
+\noindent\textbf{RQ1.} How large is the loss from in-domain to zero-shot testing? \textbf{RQ2.} Is it symmetric? \textbf{RQ3.} How does tuned LR compare with LSTM? \textbf{RQ4.} How does tuning affect predictive performance and parameter count?
+
+\noindent\textbf{RQ5.} Which layers should be updated with target labels? \textbf{RQ6.} At which target training fractions does transfer beat matched training from scratch? \textbf{RQ7.} How much source performance survives adaptation? \textbf{RQ8.} How do unfamiliar tokens, length and confidence relate to errors?
+
+\subsection{Contributions}
+We evaluated existing classifiers in both directions on shared, quality-controlled partitions. We compared three layer update strategies, measured the advantage of source weights at six training fractions and tracked source retention. Paired predictions let us relate aggregate scores to changes in individual errors, vocabulary coverage and confidence.
+
+\section{Related Work}
+\begin{table*}[t]
+\caption{Prior evaluations and the comparisons they motivate. Scores across studies are not directly comparable.}
+\label{prior}\tabstyle
+\begin{tabular}{@{}P{25mm}P{30mm}P{39mm}P{35mm}P{37mm}@{}}
+\toprule
+Study & Language and data & Models and evaluation & Principal finding & Question examined here\\\midrule
+Çakıcı et al.~\cite{cakici} & Turkish tweets and reviews & Four transformer classifiers evaluated across four corpora & The leading model changed with the dataset. & What happens when the same fitted model changes test domain?\\
+Monemi Rad et al.~\cite{rad} & English laptop and movie reviews & LSTM weight transfer with two text representations & The project literature review records weaker target performance. & How do direct and supervised transfer differ in each direction?\\
+Ijaz et al.~\cite{ijaz} & English reviews, tweets and citations & Pretrained models versus recurrent and convolutional networks across datasets and sizes & Fine-tuned pretrained models generally led the neural baselines. & How much do source weights help at a fixed target training size?\\
+Ba Alawi and Bozkurt~\cite{alawi} & Turkish tweets and hotel reviews & Word, character and hybrid inputs under holdout and cross-validation & The relative benefit of combining representations varied by corpus. & How does a fixed source token mapping constrain adaptation?\\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table~\ref{prior} compares four studies of generalization across datasets, representations and training protocols.
+
+\subsection{Turkish sentiment datasets and tools}
+Çakıcı et al.~\cite{cakici} reviewed 78 studies and compared XLM-T, BERTurk fine-tuned on BounTi, TSAM and TurkishBERTweet on four Turkish datasets. XLM-T attained an F1 of 0.95 on Twt, whereas TSAM reached 0.97 on Humir. The rankings varied by dataset. Their Humir score concerns a different evaluation protocol. We split by domain and measured how each fitted classifier performed when only the test domain changed.
+
+\subsection{Transfer between review topics}
+Monemi Rad et al.~\cite{rad} studied short-text transfer. Our progress report describes an LSTM transferring from Amazon laptop to IMDb movie reviews, using five categories and comparing bag-of-words and continuous bag-of-words representations. It records lower accuracy on the target. These details come from the earlier review because the full paper was unavailable for rechecking. We omit unverified scores. Here we distinguish unchanged source predictions from supervised weight transfer on binary labels in both directions.
+
+\subsection{Domain adaptation across collections}
+Ijaz et al.~\cite{ijaz} compared BERT, RoBERTa, ELECTRA and ULMFiT with LSTM and convolutional neural network (CNN) baselines on hotel and movie reviews, Sentiment140 tweets and two citation collections. Fine-tuned pretrained models performed strongly across domains, with rankings varying by training size. We vary training size while matching target review IDs between pretrained and random initialization.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.48\textwidth]{02_sentiment_distribution.png}\hfill
+\includegraphics[width=.48\textwidth]{03_word_count_distribution.png}
+\caption{Raw polarity counts (left) and word-count densities (right, displayed to 500 words). The smaller hotel collection has longer reviews.}
+\label{eda}
+\end{figure*}
+\subsection{Representations for Turkish}
+Ba Alawi and Bozkurt~\cite{alawi} compared Word2Vec, GloVe and FastText with character and hybrid representations in Turkish LSTM, bidirectional LSTM and CNN models. Combined character and word inputs performed well on Twitter, while FastText led on hotels. We instead examine coverage under a fixed source vocabulary during adaptation.
+
+Together these studies motivate a narrower question. Given the same target examples, how much does reusing a source checkpoint help, and how much source performance survives?
+
+\section{Dataset and Exploratory Analysis}
+\subsection{Raw data and polarity}
+We used the train split of Alaettin's Humir Sentiment Datasets distribution on Hugging Face~\cite{humir}. The two underlying collections contain movie and hotel reviews~\cite{cakici}. Each record has a review identifier, domain, text, class and original split and fold fields. None of the six raw fields had missing values. We kept the original negative and positive labels, encoded as 0 and 1. We created new experimental partitions after filtering.
+
+The two domains in Fig.~\ref{eda} were balanced, with 26,700 reviews per polarity among 53,400 movies and 5,800 among 11,600 hotels. Raw whitespace word counts averaged 33.17 and 77.04 respectively. Medians were 23 and 48, the 95th percentiles 90 and 240, and maxima 1,566 and 2,724. The hotel distribution had a longer upper tail.
+
+\begin{figure*}[t]
+\centering\input{figures/workflow}
+\caption{Study workflow. Only source training text fits the TF--IDF or token mapping. Validation ranks candidates. Direct test scores do not enter adaptation selection.}
+\label{workflow}
+\end{figure*}
+\subsection{Descriptive vocabulary}
+For exploratory data analysis (EDA) we applied Turkish lowercasing and extracted alphabetic sequences. Movie and hotel vocabularies contained 144,749 and 95,733 forms. Their intersection comprised 34,597 of 205,885 distinct forms (Jaccard similarity 0.168). These whole-corpus type counts weight rare and frequent words equally and never informed model fitting.
+
+\subsection{Quality control and partitioning}
+Within movies, duplicate rows beyond the first occurrence increased from 128 on raw text to 170 after normalization. Within hotels the corresponding counts were 411 and 433. The combined cleaned count was 606 because three texts also appeared in both domains. Eight distinct cleaned texts carried conflicting labels across 27 rows. Table~\ref{filter} reports sequential removals. The final duplicate step removes fewer than 606 rows because the earlier steps had already removed entire conflict and overlap groups.
+
+\begin{table}[!tb]
+\caption{Sequential filtering of cleaned text. }
+\label{filter}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Exclusion criterion & Removed & Remaining\\\midrule
+Empty or placeholder-only text & 0 & 65,000\\
+Conflicting labels for identical text & 27 & 64,973\\
+Shared text across domains & 15 & 64,958\\
+Remaining duplicates after the first & 575 & 64,383\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!tb]
+\caption{Processed partitions. Each parenthesis gives the positive count within that split.}
+\label{data}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Domain & Train & Validation & Test\\\midrule
+Movie & 42,576 (21,270)&5,322 (2,659)&5,323 (2,659)\\
+Hotel & 8,929 (4,418)&1,116 (552)&1,117 (553)\\\bottomrule
+\end{tabular*}
+\end{table}
+
+After filtering, the 53,221 movie reviews contained 26,633 negatives and 26,588 positives. The 11,162 hotel reviews contained 5,639 negatives and 5,523 positives. Within each domain we stratified first into training and held-out data, then split the held-out portion equally by label, using seed 42. Table~\ref{data} gives the realized 80/10/10 partitions. All 15 pairs of saved partitions had zero shared IDs and zero exact cleaned-text matches. Such checks cannot exclude paraphrases or near duplicates.
+
+\section{Methodology}
+
+Figure~\ref{workflow} separates fitting, selection and testing. We write \mh{} for training on movies and testing on hotels, and \hm{} for the reverse. In supervised transfer~\cite{transfer}, we use labeled target data to update the source model.
+
+\subsection{From Turkish text to features}
+\begin{figure}[!tb]
+\centering\input{figures/preprocessing}
+\caption{Shared text preparation before feature extraction.}
+\label{clean}
+\end{figure}
+The cleaning procedure in Fig.~\ref{clean} decoded HTML entities, removed tags and malformed artifacts and collapsed whitespace. It normalized Unicode to canonical composition (NFC), then replaced detected web addresses, emails and user mentions with placeholders. Before lowercasing, it mapped uppercase I to dotless ı and uppercase İ to dotted i. It finally trimmed and collapsed spaces again. Contact masking relied on patterns and cannot guarantee complete anonymization.
+
+Two synthetic examples illustrate the rule. \texttt{<b>İYİ</b> BİR FİLM!} becomes \emph{iyi bir film!}. The text \emph{ODA IŞIKLI, @konuk} becomes \emph{oda ışıklı, [user]}, retaining the comma and dotless vowels.
+
+Stop words can mark contrast and suffixes can express polarity. We preserved both, along with punctuation. This can increase sparsity by assigning distinct IDs to punctuated forms. We did not test stop-word removal, stemming or lemmatization.
+
+Both models split on whitespace. Only the corresponding training documents determined LR features and inverse document frequencies or adapted the LSTM vectorizer. Neither model performed further text standardization.
+
+\subsection{TF--IDF and logistic regression}
+The baseline in Fig.~\ref{lex} uses single tokens or adjacent pairs. Following Salton and Buckley~\cite{tfidf}, we weighted local frequency by corpus rarity. The exact sublinear and smoothed forms follow our scikit-learn settings.
+
+\begin{figure}[!tb]
+\centering\input{figures/lexical}
+\caption{Sparse classifier. Unrecognized terms contribute no features.}
+\label{lex}
+\end{figure}
+
+Let $c_{dt}$ count occurrences of term $t$ in document $d$, $N$ be the number of source training documents and $n_t$ count those containing $t$. Using natural logarithms, we formed
+\begin{align}
+a_{dt}&=\begin{cases}1+\log c_{dt},&c_{dt}>0,\\0,&c_{dt}=0,\end{cases}
+\label{tf}\\
+b_t&=1+\log\frac{1+N}{1+n_t},\qquad u_{dt}=a_{dt}b_t,
+\label{idf}\\
+\mathbf{x}_d&=\mathbf{u}_d/\|\mathbf{u}_d\|_2
+\quad \text{if }\|\mathbf{u}_d\|_2>0 .
+\label{norm}
+\end{align}
+Zero vectors stay zero. Equations~\eqref{tf}--\eqref{norm} damp repetition, favor rarer terms at equal counts and normalize document magnitude.
+
+For coefficient vector $\mathbf{w}$ and intercept $b$, the model gives
+\begin{equation}
+p_d=\Pr(y_d=1\mid\mathbf{x}_d)
+=\frac{1}{1+\exp[-(\mathbf{w}^{\top}\mathbf{x}_d+b)]}.
+\label{lr}
+\end{equation}
+We used L2 regularization with inverse strength $C$ and limited-memory BFGS. The original classifier's predicted labels agreed with $p_d>0.5$ for all recovered predictions. Under this rule a tie maps to class 0.
+
+\begin{table}[!tb]
+\caption{TF--IDF and LR settings. The selected feature caps were reached in both domains.}
+\label{lrconfig}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Setting & Initial & Tuned M & Tuned H\\\midrule
+Word $n$-gram orders & 1, 2 & 1, 2 & 1\\
+Feature cap & 50,000 & 50,000 & 20,000\\
+Min. document count & 2 & 2 & 2\\
+Max. document fraction & 1.0 & 1.0 & 1.0\\
+$C$ & 1 & 10 & 10\\
+Iteration limit & 1,000 & 1,000 & 1,000\\
+Random state & 42 & 42 & 42\\\bottomrule
+\end{tabular*}
+\end{table}
+For each source we crossed the two $n$-gram ranges in Table~\ref{lrconfig}, feature caps of 20,000, 50,000 and 100,000, and $C\in\{0.1,0.5,1,5,10\}$. We refined the best feature setting with $C\in\{20,50,100\}$. We maximized validation \mf{} and used accuracy to break ties. Increasing $C$ beyond 10 did not displace either selected model. All vectorizers used double precision, no extra lowercasing and no stop list.
+
+\begin{table*}[t]
+\caption{Source LSTM search. Final columns give stage winners. Rows include reused trials. $k$ denotes one thousand.}
+\label{stages}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clP{68mm}crr@{}}
+\toprule
+Stage & Axis & Candidates per source & Rows & Movie & Hotel\\\midrule
+A & Starting point & Initial configuration, seed 42 & 1 & Initial & Initial\\
+B & Vocabulary cap & 10k, 20k, 30k, 50k, 75k, 100k & 6 & 50k & 10k\\
+C & Length & 64, 128, 256, 512 & 4 & 512 & 128\\
+D & Cap and length & Best three caps from B crossed with best three lengths from C & 9 & 50k, 512 & 30k, 512\\
+E & Embedding and units & $\{32,64,128\}\times\{32,64,128\}$ & 9 & 128, 64 & 64, 32\\
+F & Dropout and rate & $\{0.2,0.3,0.5\}\times\{0.0001,0.0005,0.001\}$ & 9 & 0.2, 0.0005 & 0.3, 0.001\\
+G & Batch size & 32, 64, 128 & 3 & 64 & 64\\
+H & Three finalists & Top three distinct seed-42 settings, each at 42, 123 and 2026 & 9 & Dropout 0.2 & Dropout 0.5\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{LSTM architecture and optimization}
+\begin{figure}[!tb]
+\centering\input{figures/architecture}
+\caption{Implemented sequence classifier. The dashed path denotes the mask associated with padded positions. $V$ includes reserved indices, $d$ is the embedding dimension and $L$ is the input length.}
+\label{arch}
+\end{figure}
+In Fig.~\ref{arch}, Keras TextVectorization assigns token IDs, reserving 1 for unknowns and 0 for padding. It keeps the first $L$ tokens and pads shorter sequences on the right. The embedding layer returns a learned vector per ID and a mask to skip padding. Unknown words share one visible vector.
+
+The LSTM~\cite{lstm} maintains a cell state and controls how information enters and leaves it. We used the standard Keras layer with a forget gate~\cite{forget}. For embedding $\mathbf{e}_t$ at an unmasked position, let $\mathbf{z}_t=[\mathbf{h}_{t-1};\mathbf{e}_t]$ concatenate the preceding hidden state and current input. A compact description of the update is
+\begin{align}
+\mathbf{g}_t&=\sigma(W_g\mathbf{z}_t+\mathbf{b}_g),
+\quad g\in\{i,f,o\},\label{gates}\\
+\widetilde{\mathbf{c}}_t&=\tanh(W_c\mathbf{z}_t+\mathbf{b}_c),\nonumber\\
+\mathbf{c}_t&=\mathbf{f}_t\odot\mathbf{c}_{t-1}
++\mathbf{i}_t\odot\widetilde{\mathbf{c}}_t,\label{cell}\\
+\mathbf{h}_t&=\mathbf{o}_t\odot\tanh(\mathbf{c}_t).\label{hidden}
+\end{align}
+Here $\sigma$ is the logistic function and $\odot$ denotes elementwise multiplication. The input, forget and output gates in \eqref{gates} have separate parameters. The first two mix the candidate with stored information in \eqref{cell}. The third controls the visible state in \eqref{hidden}. This permits later words to qualify earlier sentiment, though we did not analyze gate activations.
+
+We applied dropout to the final recurrent output during training, followed by a one-unit dense layer with sigmoid activation. For a batch of $m$ examples we minimized binary cross-entropy,
+\begin{equation}
+\mathcal{L}=-\frac{1}{m}\sum_{j=1}^{m}
+\big[y_j\log p_j+(1-y_j)\log(1-p_j)\big].
+\label{bce}
+\end{equation}
+We used Adam~\cite{adam} with a maximum of 15 epochs. Early stopping monitored validation loss with patience three and retained the best-loss weights. We applied the strict rule $\hat y=\mathbf{1}[p>0.5]$ for the initial, tuned and adapted test predictions, including scratch. The threshold was fixed throughout.
+
+\begin{table}[!tb]
+\caption{Source LSTMs with domain-specific mappings.}
+\label{lstmconfig}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Setting & Initial & Tuned M & Tuned H\\\midrule
+Vocabulary cap & 50,000 & 50,000 & 30,000\\
+Actual indexed size & 50,000 & 50,000 & 30,000\\
+Lexical entries & 49,998 & 49,998 & 29,998\\
+Sequence length $L$ & 128 & 512 & 512\\
+Embedding dimension $d$ & 128 & 128 & 64\\
+Recurrent units $h$ & 64 & 64 & 32\\
+Dropout probability & 0.3 & 0.2 & 0.5\\
+Learning rate & 0.001 & 0.0005 & 0.001\\
+Batch size & 64 & 64 & 64\\
+Parameters & 6,449,473 & 6,449,473 & 1,932,449\\\bottomrule
+\end{tabular*}
+\end{table}
+The realized vocabularies in Table~\ref{lstmconfig} include the two reserved positions. An upper bound need not be reached. For instance, the 100,000-cap hotel candidate indexed only 87,697 entries. The parameter count for embedding, recurrent layer and head is
+\begin{equation}
+P=Vd+4h(d+h+1)+(h+1).
+\label{params}
+\end{equation}
+Increasing $L$ increases the number of recurrent steps but adds no learned matrices to \eqref{params}. On the cleaned training data, raising $L$ from 128 to 512 reduced the fraction of reviews requiring truncation from 2.33\% to 0.08\% for movies and from 17.66\% to 0.64\% for hotels. These figures describe coverage. The effect on accuracy remains untested in isolation.
+
+\subsection{Staged hyperparameter selection}
+
+The stages in Table~\ref{stages} inherited previous winners outside the axes under study. We ranked minimum-loss checkpoints by source validation \mf{}, breaking ties by lower loss, fewer parameters and then configuration ID. This kept target labels out of zero-shot selection.
+
+Stage H reranked the top three distinct seed-42 configurations by mean validation \mf{} over three seeds. Reusing trials left 31 distinct records at seed 42 plus three each at 123 and 2026 per domain. The movie winner averaged .896763 (sample standard deviation, SD, .000280) and the hotel winner .954897 (SD .000518). The latter replaced the seed-42 dropout of 0.3 with 0.5. We tested and transferred the seed-42 checkpoint of each winning configuration.
+
+\subsection{Supervised target adaptation}
+Each run independently restored the same tuned source checkpoint with a fresh optimizer. In Fig.~\ref{layers}, head-only training updates the dense layer, partial training adds recurrent weights and full fine-tuning also updates embeddings. The token-to-index mapping stays fixed even when embedding vectors change.
+
+\begin{figure}[!tb]
+\centering\input{figures/layers}
+\caption{Layer updates during fine-tuning. Token IDs remain fixed in all rows. Dropout has no learned weights.}
+\label{layers}
+\end{figure}
+
+\begin{table}[!tb]
+\caption{Trainable parameters by source. Scratch uses the same trainable layers as full fine-tuning.}
+\label{trainable}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Strategy & Movie source & Hotel source\\\midrule
+Head only & 65 & 33\\
+Partial & 49,473 & 12,449\\
+Full or matched scratch & 6,449,473 & 1,932,449\\\bottomrule
+\end{tabular*}
+\end{table}
+Table~\ref{trainable} shows the increase when embeddings become trainable. Previously unseen forms still share one index.
+
+\begin{figure}[!tb]
+\centering\input{figures/initialization}
+\caption{Matched and independent training protocols. Only the target-only model fits its own vocabulary on target reviews.}
+\label{init}
+\end{figure}
+The controls in Fig.~\ref{init} serve different purposes. \emph{Matched scratch} randomizes weights but retains the source architecture and vocabulary, including information about source word frequency. The \emph{independently optimized target-only LSTM} uses the full target training set and its own vocabulary and search. Its in-domain score serves as a full-data reference.
+
+\subsection{Target sampling, screening and stopping}
+For each of seeds 42, 123 and 2026 we independently shuffled the target training indices of each class. For training fraction $r$ and target training size $N_T$ we used $n=\lfloor rN_T+0.5\rfloor$ and rounded the positive quota proportionally, preserving both classes. Taking prefixes of the class permutations made the 1, 5, 10, 25, 50 and 100\% subsets nested within each seed. We restored the selected rows to dataset order. Full and scratch subset fingerprints matched at every seed and ratio in both directions.
+
+At 10\% training data, we screened three Adam rates ($10^{-5}$, $10^{-4}$ and $5\times10^{-4}$) per fine-tuning strategy using seed 42. We evaluated each strategy's selected rate over three seeds and ranked the strategies by mean target validation \mf{}. Ties favored lower validation loss, fewer trainable parameters and then configuration ID. All movie-source strategies used 0.0005. With a hotel source the head used 0.00001 and the other strategies used 0.0005. Full updates led in both directions and continued to the ratio comparison.
+
+For scratch we screened 0.0001, 0.0005 and 0.001 at 10\% with seed 42 and carried 0.0005 for hotel targets and 0.001 for movie targets across ratios. Learning rates thus differed in \hm{}, and stopping epochs could differ in either direction. The comparison cannot isolate initialization perfectly.
+
+Target runs used batches of 64, up to 15 epochs and patience three on validation loss. Every ratio used full labeled target validation. For instance, 1\% meant 89 training reviews plus 1,116 validation labels on hotels and 426 training reviews plus 5,322 validation labels on movies. Validation labels are additional to each training fraction.
+
+\section{Experimental Design and Evaluation}
+\subsection{Inventory and test access}
+Table~\ref{inventory} separates fits from evaluations. Each direction had 50 unique target trials including screening. Of these we tested 18 full, 18 scratch, three head-only and three partial runs. Each produced two prediction files, one per test domain. The resulting 168 evaluations plus 12 direct tests yield 180 rows, with repeated use of individual fitted models.
+
+\begin{table}[!tb]
+\caption{Experiment inventory across both directions. Counts in different units are not additive.}
+\label{inventory}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}\toprule
+Phase & Count & Unit or purpose\\\midrule
+LR search & 66 & Validation records\\
+Initial LSTM & 2 & Source models\\
+LSTM search & 74 & Distinct trial records\\
+Tuned LSTM & 2 & Selected checkpoints\\
+Direct tests & 12 & In-domain and zero-shot\\
+Adaptation and scratch & 100 & Fits including screening\\
+Selected for testing & 84 & Runs across three seeds\\
+After target training & 168 & Test prediction files\\
+Comprehensive analysis & 180 & Evaluation rows\\
+Paired inference & 26 & Model comparisons\\\bottomrule
+\end{tabular*}
+\end{table}
+Test evaluation followed validation decisions. Earlier scores were visible, making subsequent diagnostics and statistical comparisons exploratory and post hoc.
+
+\subsection{Metrics and contrasts}
+For each polarity, let TP, FP and FN be true positives, false positives and false negatives when that class is counted as positive. Precision is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$ and recall is $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$. We used
+\begin{equation}
+F_{1,c}=\frac{2\mathrm{TP}_c}{2\mathrm{TP}_c+\mathrm{FP}_c+\mathrm{FN}_c},
+\qquad F=\frac{F_{1,0}+F_{1,1}}{2}.
+\label{f1}
+\end{equation}
+Our main metric $F$ is \mf{}. Weighted F1 weights class F1 by true support. Accuracy is the fraction of correct labels. The area under the receiver operating characteristic curve (ROC-AUC) measures ranking performance across thresholds. Confusion matrices show the counts behind thresholded errors.
+
+Let $S$ and $Z$ denote source and target \mf{} before adaptation, $S'$ and $T$ the corresponding scores afterward, and $B$ the matched scratch target score. We used percentage points (pp) for differences and percent for relative retention,
+\begin{align}
+G_{\rm gap}&=100(S-Z),&G_{\rm adapt}&=100(T-Z),\label{gapa}\\
+G_{\rm transfer}&=100(T-B),&D_{\rm source}&=100(S-S'),\label{gain}\\
+R_{\rm source}&=100S'/S.&&\label{ret}
+\end{align}
+Positive $D_{\rm source}$ denotes forgetting. In \eqref{gapa} the gap compares different test sets, whereas adaptation gain compares predictions on the same target reviews. Unlike adaptation gain, transfer gain in \eqref{gain} controls for access to labeled target training examples.
+
+\subsection{Coverage, length and probability quality}
+We calculated the token-level out-of-vocabulary (OOV) rate as unknown occurrences divided by nonpadding positions after truncation. The fraction of reviews containing any unknown token is a separate statistic. For each review we related its own OOV fraction and its original, pre-truncation token count to the binary error indicator using Spearman rank correlation. We summarized uncertainty with individual 95\% percentile intervals from 500 review resamples. We flagged bins with fewer than 30 reviews.
+
+For probability $p_j$ and observed label $y_j$, we computed a binary Brier score~\cite{brier} and top-label expected calibration error (ECE)~\cite{calibration},
+\begin{align}
+\mathrm{Brier}&=\frac{1}{n}\sum_{j=1}^n(p_j-y_j)^2,\label{br}\\
+\mathrm{ECE}&=\sum_{b:\,n_b>0}\frac{n_b}{n}\left|a_b-\bar q_b\right|.\label{ece}
+\end{align}
+We binned confidence $q_j=\max(p_j,1-p_j)$ over $[0.5,1]$ in steps of 0.05. Bins included the left boundary and excluded the right except for the final bin. Here $n_b$, $a_b$ and $\bar q_b$ are bin size, accuracy and mean confidence. Equation~\eqref{br} measures individual probability errors. Equation~\eqref{ece} measures agreement of group averages and depends on binning.
+
+\begin{table*}[t]
+\caption{Test performance. Positive denotes favorable reviews. LR probability metrics use recovered predictions.}
+\label{allmetrics}\tabstyle
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}\toprule
+& & & \multicolumn{3}{c}{Positive class} &\multicolumn{2}{c}{Both classes}&\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Direction & Classifier & Accuracy & Precision & Recall & F1 & Macro F1 & Weighted F1 & ROC-AUC\\\midrule
+\mmov & Initial LSTM & .8961 & .8716 & .9289 & .8993 & .8960 & .8960 & .9600\\
+\mmov & Tuned LSTM & .8986 & .8843 & .9169 & .9003 & .8985 & .8985 & .9574\\
+\mmov & Tuned LR & .9027 & .8987 & .9075 & .9031 & .9027 & .9027 & .9654\\
+\midrule
+\mh & Initial LSTM & .8702 & .9163 & .8119 & .8610 & .8696 & .8697 & .9520\\
+\mh & Tuned LSTM & .8559 & .9455 & .7523 & .8379 & .8541 & .8542 & .9539\\
+\mh & Tuned LR & .8720 & .9343 & .7975 & .8605 & .8711 & .8712 & .9610\\
+\midrule
+\hm & Initial LSTM & .6695 & .7761 & .4757 & .5899 & .6566 & .6567 & .7576\\
+\hm & Tuned LSTM & .7019 & .7036 & .6965 & .7001 & .7018 & .7019 & .7661\\
+\hm & Tuned LR & .7182 & .7219 & .7089 & .7154 & .7182 & .7182 & .7963\\
+\midrule
+\hhot & Initial LSTM & .9436 & .9605 & .9241 & .9419 & .9436 & .9436 & .9833\\
+\hhot & Tuned LSTM & .9499 & .9510 & .9476 & .9493 & .9499 & .9499 & .9873\\
+\hhot & Tuned LR & .9526 & .9562 & .9476 & .9519 & .9525 & .9525 & .9889\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{Paired inference and error transitions}
+After aligning predictions by review ID and verifying labels, we counted reviews correct for only the first model ($u$) or only the second ($v$). The exact two-sided McNemar test~\cite{mcnemar} uses the conditional null
+\begin{equation}
+U\mid (u+v)\sim\operatorname{Binomial}(u+v,0.5).
+\label{mcn}
+\end{equation}
+We applied Holm's step-down correction~\cite{holm} across the 26 completed tests at family level 0.05. Equation~\eqref{mcn} concerns paired correctness. For differences in \mf{}, we separately used a paired bootstrap~\cite{bootstrap}. Within each true class we drew test indices with replacement, preserving the observed class counts and using identical indices for both models. We took the 2.5th and 97.5th percentiles of 5,000 differences per comparison. These individual intervals have no multiplicity adjustment and condition on the fitted models. The paired comparisons used seed 42.
+
+At 10\% full fine-tuning we tracked changes in correctness for every test review, then sampled selected transitions for qualitative analysis.
+
+\section{Results}
+\subsection{Direct tests and directional shift}
+LR validation \mf{} rose from .896646 to .905669 on movies and .956978 to .963255 on hotels. Only the selected LR models were tested. They led all four pairings in Table~\ref{scores} by 0.27--1.70 pp over tuned LSTM.
+
+\begin{table}[!tb]
+\caption{Direct test macro F1 by source and test domain.}
+\label{scores}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Train to test & Initial LSTM & Tuned LSTM & Tuned LR\\\midrule
+\mmov & .896005 & .898522 & .902685\\
+\mh & .869616 & .854065 & .871104\\
+\hm & .656589 & .701849 & .718176\\
+\hhot & .943553 & .949859 & .952542\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Figure~\ref{gap} shows \mh{} gaps of 3.16 pp for tuned LR, 2.64 for initial LSTM and 4.45 for tuned LSTM. In reverse they reached 23.44, 28.70 and 24.80 pp. Even hotel LR fell from .952542 on hotels to .718176 on movies.
+
+\begin{figure}[!tb]
+\centering\includegraphics[width=.96\linewidth]{transfer_gap.png}
+\caption{In-domain minus zero-shot macro F1. Each difference uses the same fitted model on two test sets.}
+\label{gap}
+\end{figure}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{Macro_F1.png}
+\caption{Target test macro F1 by fraction of target training data. Bars show $\pm$1 SD over three seeds. Horizontal lines show zero-shot and independently optimized target-only LSTMs. The vertical scales differ.}
+\label{curve}
+\end{figure*}
+\begin{table}[!tb]
+\caption{Target macro F1 at 10\% over three seeds. SD refers to test scores.}
+\label{strat}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Direction & Update & Validation & Test & SD\\\midrule
+\mh & Head only & .854756 & .860395 & .00107\\
+\mh & Partial & .889725 & .894214 & .00244\\
+\mh & Full FT & .914503 & .917472 & .00945\\
+\mh & Scratch & .922629 & .909276 & .01577\\
+\midrule
+\hm & Head only & .700612 & .701476 & .00019\\
+\hm & Partial & .719339 & .718496 & .00181\\
+\hm & Full FT & .819146 & .820505 & .00130\\
+\hm & Scratch & .820371 & .823127 & .00716\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\subsection{What changed with source tuning?}
+Movie tuning gained 0.25 pp in-domain and lost 1.56 pp on hotels. Table~\ref{allmetrics} shows why the threshold matters. Hotel precision rose from .9163 to .9455 while recall fell from .8119 to .7523. The model missed more positives despite similar ranking quality (ROC-AUC near .95).
+
+Hotel tuning gained 0.63 pp in-domain and 4.53 pp on movies. Movie recall rose from .4757 to .6965 as precision fell from .7761 to .7036. Parameter count fell 70.04\% (Table~\ref{lstmconfig}). Initial and selected fits took 22.22 and 18.73 seconds on hotels and 61.93 and 52.36 on movies. Settings and stopping epochs changed together.
+
+\begin{table*}[t]
+\caption{Target test macro F1 by training fraction. Mean $\pm$ sample SD over three seeds. Counts exclude validation.}
+\label{ratio}\tabstyle
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{\mh}&\multicolumn{3}{c}{\hm}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Fraction & Hotel reviews & Full FT & Matched scratch & Movie reviews & Full FT & Matched scratch\\\midrule
+1\% & 89 & $.884288 \pm .00702$ & $.631066 \pm .06189$ & 426 & $.736535 \pm .00326$ & $.688224 \pm .02481$\\
+5\% & 446 & $.910120 \pm .00097$ & $.896669 \pm .00492$ & 2,129 & $.797532 \pm .00087$ & $.781455 \pm .02612$\\
+10\% & 893 & $.917472 \pm .00945$ & $.909276 \pm .01577$ & 4,258 & $.820505 \pm .00130$ & $.823127 \pm .00716$\\
+25\% & 2,232 & $.925627 \pm .00001$ & $.927450 \pm .01121$ & 10,644 & $.843339 \pm .00153$ & $.847948 \pm .00883$\\
+50\% & 4,465 & $.940268 \pm .00639$ & $.933452 \pm .00860$ & 21,288 & $.857973 \pm .00480$ & $.861120 \pm .00161$\\
+100\% & 8,929 & $.941176 \pm .00598$ & $.940009 \pm .00465$ & 42,576 & $.867309 \pm .00183$ & $.870703 \pm .00378$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{Which layers benefit from target supervision?}
+At 10\%, full fine-tuning (FT) led the three update strategies on both validation and test \mf{} (Table~\ref{strat}). The largest margin over partial updates occurred on movies. Head-only training stayed close to zero-shot. The separately screened scratch model slightly exceeded FT on the movie test.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{retention_percent.png}
+\caption{Target gain over zero-shot versus retained source macro F1 for full fine-tuning. Labels give the target training fraction. Each point averages three seeds.}
+\label{retplot}
+\end{figure*}
+\subsection{How much target training data was needed?}
+Figure~\ref{curve} shows the largest separation at 1\%. With 89 hotel or 426 movie training reviews, full FT gained 25.32 and 4.83 pp over scratch respectively. On hotels, the scratch SD at 1\% was nearly nine times that of full FT (Table~\ref{ratio}).
+
+At 5\%, the gains narrowed to 1.35 and 1.61 pp, respectively. Scratch led on movies at every measured fraction from 10\% onward. On hotels it led only at 25\%. With all target training examples, neither matched approach reached the independently tuned target-only reference of .949859 on hotels or .898522 on movies.
+
+The first measured training fractions reaching 90, 95 and 99\% of full FT's \emph{own} full-data mean were 1, 5 and 50\% for hotels (reference .941176) and 5, 25 and 100\% for movies (.867309). These grid crossings do not establish parity with target-only training.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{oov_bin.png}
+\caption{Target error rates by the fraction of unknown tokens in each review. Zero-shot and 10\% full fine-tuning use identical token indices. Estimates in sparse bins are unstable.}
+\label{oov}
+\end{figure*}
+\subsection{Source performance after adaptation}
+
+\begin{table}[!tb]
+\caption{Mean effect of full fine-tuning over three seeds. Adaptation and transfer gains and source loss are in pp. Retention is a percentage.}
+\label{retain}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+& &\multicolumn{2}{c}{Target gains}&\multicolumn{2}{c}{Source}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Pair & Train & Adapt. & Transfer & Loss & Retained\\\midrule
+\mh & 1\% & $+3.02$ & $+25.32$ & 1.07 & 98.81\%\\
+\mh & 10\% & $+6.34$ & $+0.82$ & 1.44 & 98.40\%\\
+\mh & 100\% & $+8.71$ & $+0.12$ & 2.58 & 97.13\%\\
+\midrule
+\hm & 1\% & $+3.47$ & $+4.83$ & 1.85 & 98.05\%\\
+\hm & 10\% & $+11.87$ & $-0.26$ & 1.53 & 98.39\%\\
+\hm & 100\% & $+16.55$ & $-0.34$ & 4.20 & 95.58\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+Table~\ref{retain} contrasts gains over zero-shot (6.34 and 11.87 pp at 10\%) with gains over scratch ($+0.82$ and $-0.26$ pp). Source losses of 1.44 and 1.53 pp left about 98\% of original performance. In \mh{}, partial training lost more (4.29 pp) despite freezing embeddings.
+
+Retention generally declined as adaptation gain increased (Fig.~\ref{retplot}). Locally the trend reversed. Movie retention rose from 97.89\% at 5\% to 98.40\% at 10\%, and hotel retention from 98.05\% at 1\% to 98.65\% at 5\%.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{reliability.png}
+\caption{Seed-42 reliability on target tests. The diagonal represents agreement between mean top-label confidence and observed accuracy. Points below it indicate overconfidence. Supervised models used 10\% training data.}
+\label{reliable}
+\end{figure*}
+\begin{table}[!tb]
+\caption{Seed-42 target probability diagnostics. FT and scratch use 10\%. Lower values are better.}
+\label{cal}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{\mh}&\multicolumn{2}{c}{\hm}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+LSTM & Brier & ECE & Brier & ECE\\\midrule
+Zero-shot & .1071 & .0348 & .2141 & .1218\\
+Full FT & .0579 & .0278 & .1304 & .0310\\
+Scratch & .0645 & .0203 & .1260 & .0287\\\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table*}[t]
+\caption{Selected paired comparisons at seed 42. Effects and individual 95\% intervals use first minus second macro F1 in pp. Holm-adjusted McNemar tests address accuracy.}
+\label{pairs}\tabstyle
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lllrrrl@{}}\toprule
+ID & Pair & First vs. second & Effect & Bootstrap interval & Holm $p$ & Accuracy at .05\\\midrule
+A03 & \mh & LR vs. tuned LSTM & $+1.70$ & $[+0.05,+3.35]$ & $1.0000$ & Inconclusive\\
+A16 & \hm & LR vs. tuned LSTM & $+1.63$ & $[+0.60,+2.70]$ & $0.0411$ & First higher\\
+B17 & \hm & Initial vs. tuned LSTM & $-4.53$ & $[-5.69,-3.31]$ & $<.001$ & Second higher\\
+\midrule
+C05 & \mh & Zero-shot vs. FT 10\% & $-7.43$ & $[-9.32,-5.60]$ & $<.001$ & Second higher\\
+C18 & \hm & Zero-shot vs. FT 10\% & $-12.00$ & $[-13.16,-10.88]$ & $<.001$ & Second higher\\
+\midrule
+D06 & \mh & FT vs. scratch 1\% & $+24.05$ & $[+21.14,+27.03]$ & $<.001$ & First higher\\
+D19 & \hm & FT vs. scratch 1\% & $+7.02$ & $[+5.55,+8.51]$ & $<.001$ & First higher\\
+D08 & \mh & FT vs. scratch 10\% & $+1.43$ & $[-0.27,+3.13]$ & $1.0000$ & Inconclusive\\
+D21 & \hm & FT vs. scratch 10\% & $-0.89$ & $[-1.87,+0.09]$ & $1.0000$ & Inconclusive\\
+\midrule
+E12 & \mh & FT vs. head 10\% & $+6.86$ & $[+5.05,+8.73]$ & $<.001$ & First higher\\
+E13 & \mh & FT vs. partial 10\% & $+3.60$ & $[+2.07,+5.12]$ & $<.001$ & First higher\\
+E25 & \hm & FT vs. head 10\% & $+12.05$ & $[+10.96,+13.20]$ & $<.001$ & First higher\\
+E26 & \hm & FT vs. partial 10\% & $+10.28$ & $[+9.22,+11.35]$ & $<.001$ & First higher\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+\subsection{Unknown tokens and review length}
+Unknown tokens accounted for 21,791 of 86,282 eligible hotel tokens (25.26\%) and 60,246 of 176,212 movie tokens (34.19\%) under the opposite domain's mapping. At least one occurred in 97.14\% and 98.46\% of test reviews respectively.
+
+For OOV fractions in $(10,25]\%$ and $(25,50]\%$, zero-shot hotel error rates were 13.13\% ($n=556$) and 15.29\% ($n=471$). Movie rates were 27.42\% ($n=1{,}229$) and 30.58\% ($n=3{,}529$). The last two hotel bins in Fig.~\ref{oov} contain only 17 and three reviews. Zero errors among three reviews tell us little about the tail.
+
+At 1--20 versus over 200 tokens, hotel errors fell from 21.05\% ($n=304$) to 8.54\% ($n=82$). Movie rates were similar at 29.90\% ($n=2{,}318$) and 29.73\% ($n=37$). Table~\ref{rank} shows weak correlations throughout. The strongest association was with hotel review length before adaptation.
+
+\begin{table}[!tb]
+\caption{Review-level Spearman correlations with errors, seed 42. Brackets give individual 95\% bootstrap intervals. FT used 10\%.}
+\label{rank}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrr@{}}\toprule
+Pair & Model & Variable & $\rho$ & Interval\\\midrule
+\mh & Zero-shot & Length & $-.110$ & $[-.167,-.045]$\\
+\mh & Zero-shot & OOV & $.023$ & $[-.033,.076]$\\
+\mh & Full FT & Length & $-.016$ & $[-.073,.056]$\\
+\mh & Full FT & OOV & $.059$ & $[.003,.119]$\\
+\midrule
+\hm & Zero-shot & Length & $-.002$ & $[-.031,.027]$\\
+\hm & Zero-shot & OOV & $.046$ & $[.016,.073]$\\
+\hm & Full FT & Length & $.037$ & $[.013,.068]$\\
+\hm & Full FT & OOV & $.089$ & $[.064,.113]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Confidence and reliability}
+
+On movie reviews the zero-shot model often overstated its reliability (Fig.~\ref{reliable}). In the highest confidence bin, $[.95,1]$, mean confidence was .973 and accuracy .838 among 1,461 reviews. After full FT these were .975 and .946 among 1,826 reviews. Bin membership changes with the model, so these are summaries of different groups. Across all predictions with confidence at least .90, errors fell from 465 to 214 on movies and from 37 to 27 on hotels.
+
+Both Brier score and ECE improved over zero-shot with full FT (Table~\ref{cal}). Matched scratch obtained slightly lower ECE on both targets. On hotels its Brier score was higher than that of FT. Group-level agreement can therefore improve while individual squared probability errors increase.
+
+\subsection{Paired statistical comparisons}
+
+Ten of 26 comparisons passed Holm correction. Table~\ref{pairs} lists those ten and three informative non-rejections. At 10\%, full FT improved accuracy over zero-shot, head-only and partial updates in both directions. At 1\% it exceeded scratch in both directions. For \hm{}, tuned LR outperformed tuned LSTM and tuned LSTM exceeded initial LSTM. The other 16 comparisons remain inconclusive. Failure to reject does not establish equivalence.
+
+The 1\% seed-42 gains differ from three-seed means. Intervals describe test sampling for one fitted pair. In A03, the individual \mf{} interval narrowly excludes zero while adjusted accuracy is inconclusive. Both the metric and multiplicity treatment differ.
+
+\subsection{Changes in test errors}
+\begin{table}[!tb]
+\caption{Complete target confusion matrices and paired transitions at seed 42. Each matrix row gives counts predicted negative and positive for one true class. FT used 10\%.}
+\label{errors}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{\mh}&\multicolumn{2}{c}{\hm}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+True class & Zero-shot & FT & Zero-shot & FT\\\midrule
+Negative & 540, 24 & 533, 31 & 1884, 780 & 2136, 528\\
+Positive & 137, 416 & 49, 504 & 807, 1852 & 420, 2239\\
+Errors & 161 & 80 & 1587 & 948\\\midrule
+Outcome & \multicolumn{2}{c}{Hotels} & \multicolumn{2}{c}{Movies}\\\midrule
+Still correct & \multicolumn{2}{c}{938} & \multicolumn{2}{c}{3,545}\\
+Fixed & \multicolumn{2}{c}{99} & \multicolumn{2}{c}{830}\\
+New & \multicolumn{2}{c}{18} & \multicolumn{2}{c}{191}\\
+Persistent & \multicolumn{2}{c}{62} & \multicolumn{2}{c}{757}\\
+Net reduction & \multicolumn{2}{c}{50.31\%} & \multicolumn{2}{c}{40.26\%}\\\bottomrule
+\end{tabular*}
+\end{table}
+Table~\ref{errors} covers all 1,117 hotel and 5,323 movie test reviews. Hotel false negatives fell by 88 while false positives rose by seven. Both declined on movies. Net reductions relative to zero-shot errors were $(99-18)/161=50.31\%$ and $(830-191)/1{,}587=40.26\%$. Most remaining errors persisted from zero-shot.
+
+\subsection{Exploratory qualitative analysis}
+We sampled ten fixed, ten new and ten persistent errors per direction. Within each group we sorted IDs, shuffled within each true class using a seeded generator and alternated classes while both were available. This deliberately gives rare transitions the same sample size as frequent ones.
+
+\begin{figure}[!tb]
+\centering\input{figures/categories}
+\caption{Preliminary primary categories for 60 selected examples. Counts depend on the balanced sampling of error transitions.}
+\label{qual}
+\end{figure}
+Mixed sentiment accounted for 18 cases, including nine of 20 new errors (Fig.~\ref{qual}). We distinguished uncertainty about sentiment from a possible mismatch with the supplied label.
+
+The following examples are synthetic. \emph{Oda temizdi ama uyuyamadım} (the room was clean but I could not sleep) mixes judgments. \emph{Harika, yine sıcak su yok} (great, no hot water again) uses apparent praise ironically. \emph{Hiç fena değildi} (it was not bad at all) negates a negative expression. \emph{Kurgu aksıyor} (the editing falters) uses a film-specific sense of \emph{kurgu}. A positive label for \emph{Bir daha gelmem} (I will not return) would merit contextual review before any claim of mislabeling.
+
+All 60 preliminary annotations were AI-assisted. The researcher separately inspected and confirmed six cases of \emph{possible label ambiguity}, four hotel and two movie reviews, all persistent errors. The other 54 were not systematically human-verified. We preserved every original label. There was no independent second reviewer or inter-annotator agreement measurement. Full human verification remains necessary for possible future publication. The categories suggest questions for inspection and cannot establish causes or population frequencies.
+
+\subsection{Computational cost}
+\begin{table}[!tb]
+\caption{Fitting seconds averaged over three target seeds.}
+\label{cost}\tabstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Pair & Train & FT only & Scratch & Source plus FT\\\midrule
+\mh & 1\% & 6.08 & 20.72 & 58.44\\
+\mh & 10\% & 11.90 & 25.33 & 64.25\\
+\mh & 100\% & 45.82 & 52.15 & 98.17\\
+\midrule
+\hm & 1\% & 13.89 & 18.31 & 32.61\\
+\hm & 10\% & 24.37 & 24.32 & 43.09\\
+\hm & 100\% & 138.20 & 106.48 & 156.93\\
+\bottomrule
+\end{tabular*}
+\end{table}
+With an existing checkpoint, the 10\% update took less than half the scratch time on hotels and about the same time on movies (Table~\ref{cost}). Charging for source training reversed the hotel advantage. With all movie data even incremental FT took longer. Timings exclude search, preprocessing and deployment.
+
+\section{Discussion}
+\subsection{Lexical evidence and directional shift (RQ1--RQ3)}
+LR can weight recurring opinion words and short phrases separately. An additive rule may then suffice despite Turkish inflection. The LR lead supports a strong lexical baseline. Without ablations we cannot identify decisive phrases or dismiss the value of context.
+
+Two factors complicate the directional gap. The movie training set was nearly five times larger, and the tuned movie network had greater capacity and vocabulary coverage. Yet hotels scored higher in-domain for every classifier, so switching to movies also means leaving a stronger starting point. The shared asymmetry across LR and LSTMs rules out explanations confined to one neural architecture. Source size, coverage and target difficulty remain confounded.
+
+\subsection{What source selection rewards (RQ4)}
+Source validation rewards cues that work on similar reviews. It cannot detect a cue that disappears in another domain. Stable ranking quality alongside reduced hotel recall suggests examining the operating threshold. Choosing it on labeled target data would itself be supervised selection.
+
+\subsection{Target labels, initialization and retention (RQ5--RQ7)}
+With few examples, source embeddings and recurrent weights may already encode sentiment distinctions that a randomly initialized model must learn. More data let scratch training capture target-specific associations. At 10\% on movies, target labels substantially improved performance over zero-shot, yet scratch slightly exceeded FT. Separately screened rates also enter that comparison.
+
+High retention suggests that useful changes to embeddings can coexist with strong source performance. Aggregate scores cannot establish that the same reviews remain correct. Where both tasks matter, reevaluating the source is essential.
+
+\subsection{Coverage and confidence (RQ8)}
+OOV counts treat a rare name and decisive negation alike. Redundant cues in longer texts may also compensate for missing words. Both could help explain weak review-level associations despite widespread unknown tokens. Identifying decisive tokens requires further study. Likewise, lower average calibration error offers no guarantee for particular reviews. Hundreds of movie errors still carried confidence of at least .90.
+
+\subsection{Practical implications}
+Tuned LR is a strong first choice for direct transfer. An existing zero-shot LSTM can serve immediately without target labels and support full FT when a small training set and labeled validation become available. With more labels, scratch is competitive under a fixed architecture and mapping. Where both can change, independently optimized target-only LSTMs gave the stronger full-data reference.
+
+\section{Limitations and Future Work}
+\subsection{Generalization and validation}
+Two domains with unequal sample sizes, vocabulary caps and network capacities limit generalization. Exact overlap checks leave near duplicates and paraphrases unresolved. Future comparisons should balance source sizes, add Turkish domains and audit near matches. Comparing fixed and expanded vocabularies, subword tokenization and transformer classifiers could test whether coverage limits transfer.
+
+The fixed validation set makes small training fractions optimistic measures of label scarcity. A fixed total labeling budget should allocate both training and validation examples. Three seeds give limited information about training variability. More independent fits and fresh held-out tests would support prospective comparisons beyond the post-hoc tests on previously viewed results. Our intervals condition on fitted models. Independent human annotation and agreement measurement would help resolve the uncertainty in the qualitative analysis.
+
+\subsection{Reproducibility and availability}
+Settings are in \path{configs/}, code in \path{src/} and outputs in \path{results/}. Notebooks 01--02 explore and partition Humir~\cite{humir}, 03 fits LR, 04--05 fit LSTMs, 06 tunes, 07 adapts and 08--09 analyze predictions and errors. The experiment summary links additional results.
+
+The baseline used Python 3.11.0. Colab tuning and adaptation recorded Python 3.13.18, TensorFlow 2.21.0, Keras 3.15.1 and a Tesla T4 GPU. The local dependency lock specifies TensorFlow 2.20.0. Timings depend on hardware and software.
+
+Full replay requires external reviews, six processed CSVs, serialized LR artifacts and both optimized Keras checkpoints. LR recovery with scikit-learn 1.9.1 and pandas 2.2.3 reproduced aggregate classification scores. Historical LR and initial LSTM checkpoint hashes are missing. Paired LR analysis therefore depends on recovered predictions whose historical identity cannot be proven. Private texts are excluded.
+
+\section{Conclusion}
+Across classifiers, losses were 2.64--4.45 pp from movies to hotels and 23.44--28.70 pp in reverse (RQ1--RQ2). Tuned LR led all direct comparisons (RQ3). Source tuning reduced hotel model size and improved transfer to movies, while movie tuning reduced performance on hotels (RQ4). Full FT led the tested layer strategies at 10\% and improved on zero-shot. Its advantage over scratch peaked at 1\% and sometimes reversed with more data (RQ5--RQ6). At 10\% both directions retained about 98\% of source performance (RQ7). OOV and length associations were weak, and calibration improved despite remaining confident errors (RQ8). Transfer was most valuable when target training data were scarce and a useful source checkpoint already existed. Its advantage depended on the target, available labels and comparison protocol.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

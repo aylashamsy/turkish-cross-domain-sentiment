@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={unit,text width=22mm,minimum height=11mm}]
+\node[box] (a) at (0,0) {Decode HTML\\Trim spaces};
+\node[box] (b) at (29,0) {Unicode NFC\\Mask contacts};
+\node[box] (c) at (58,0) {Turkish case\\Trim spaces};
+\node[box,source] (d) at (58,-16) {Filter reviews\\Split by label};
+\node[box,source] (e) at (29,-16) {Whitespace\\tokens};
+\node[box,source] (f) at (0,-16) {Feature vector\\or token IDs};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f}{\draw[link] (\u)--(\v);}
+\end{tikzpicture}

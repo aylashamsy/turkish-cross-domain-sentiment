@@ -1,0 +1,15 @@
+% Editable TikZ. Read across each numbered row.
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={unit,text width=28mm,minimum height=12mm}]
+\node[box,source] (a) at (0,0) {\textbf{1. Acquisition}\\Humir train split};
+\node[box] (b) at (36,0) {\textbf{2. EDA}\\Raw counts, lengths};
+\node[box] (c) at (72,0) {\textbf{3. Quality control}\\Clean and filter};
+\node[box] (d) at (108,0) {\textbf{4. Stratify}\\By domain and label};
+\node[box,source] (e) at (144,0) {\textbf{5. Representation}\\Fit on source train};
+\node[box,source] (f) at (0,-21) {\textbf{6. Baselines}\\Fit LR and LSTM};
+\node[box] (g) at (36,-21) {\textbf{7. Source tuning}\\Source validation};
+\node[box] (h) at (72,-21) {\textbf{8. Direct tests}\\Source and target};
+\node[box,target] (i) at (108,-21) {\textbf{9. Adaptation}\\Target train and val.};
+\node[box,target] (j) at (144,-21) {\textbf{10. Evaluation}\\Both test sets};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,f/g,g/h,h/i,i/j}{\draw[link] (\u)--(\v);}
+\draw[link] (e.south)--++(0,-4.5)-|(f.north);
+\end{tikzpicture}

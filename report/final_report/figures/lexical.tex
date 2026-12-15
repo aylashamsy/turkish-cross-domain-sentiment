@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1mm,y=1mm,box/.style={unit,text width=21mm,minimum height=10mm}]
+\node[box,source] (a) at (0,0) {Clean text};
+\node[box] (b) at (29,0) {Sparse vector\\$\mathbf{x}$ (TF--IDF)};
+\node[box] (c) at (58,0) {LR score\\$z=\mathbf{w}^\top\mathbf{x}+b$};
+\node[box] (d) at (58,-15) {Probability\\$p=\sigma(z)$};
+\node[box,target] (e) at (29,-15) {Label\\$\hat y=\mathbf{1}[p>0.5]$};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[link] (\u)--(\v);}
+\end{tikzpicture}

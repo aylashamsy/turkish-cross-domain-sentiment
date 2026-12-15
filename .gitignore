@@ -49,3 +49,39 @@ Thumbs.db
 
 # Private qualitative annotation data
 /private/
+
+# Local credentials and checkpoints
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets.json
+*.ckpt
+*.ckpt.*
+*.weights.h5
+*.safetensors
+/models/**/saved_model.pb
+/models/**/variables/
+
+# Local progress report, backups and superseded submission files
+/report/2023510064_2022510137.pdf
+/report/final_report/*_original.*
+/report/presentation/final_presentation.pptx
+/report/presentation/final_presentation.pdf
+/report/presentation/final_presentation_original.pptx
+
+# Temporary builds, slide previews and Office locks
+/report/final_report/main.pdf
+/report/**/*.aux
+/report/**/*.bbl
+/report/**/*.blg
+/report/**/*.fdb_latexmk
+/report/**/*.fls
+/report/**/*.out
+/report/**/*.synctex.gz
+/report/**/*.toc
+/report/**/build/
+/report/**/renders/
+/report/**/previews/
+/report/**/slide-*.png
+/report/**/~$*

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1mm,y=1mm,fr/.style={unit,text width=15mm,minimum height=7mm},up/.style={fr,source,font=\footnotesize\bfseries}]
+\foreach \x/\t in {21/Embedding,42/LSTM,63/Head}
+  \node[font=\footnotesize\bfseries] at (\x,8) {\t};
+\foreach \y/\t in {0/Head only,-9/Partial,-18/Full}
+  \node[anchor=east,font=\footnotesize] at (10,\y) {\t};
+\node[fr] at (21,0) {Frozen}; \node[fr] at (42,0) {Frozen};
+\node[fr] at (21,-9) {Frozen};
+\foreach \x/\y in {63/0,42/-9,63/-9,21/-18,42/-18,63/-18}
+  \node[up] at (\x,\y) {Update};
+\end{tikzpicture}

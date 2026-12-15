@@ -1,199 +1,122 @@
 # Cross-Domain Sentiment Analysis of Turkish Reviews Using LSTM Networks
 
-## Project Overview
+**Ayla Shamsi and Taha Bugra Kucukenez**
 
-This project investigates the cross-domain generalization performance of Long Short-Term Memory (LSTM) networks on Turkish sentiment classification. The main objective is to evaluate how sentiment classification performance changes when a model trained on one review domain is tested on another.
+Artificial Intelligence course project · Department of Computer Engineering, Dokuz Eylul University, Izmir, Türkiye
 
-The study focuses on Turkish movie and hotel reviews using the Humir Sentiment Datasets.
+A Turkish sentiment classifier trained on hotels lost far more performance on movies than a movie classifier lost on hotels. Tuned TF-IDF logistic regression (LR) led all four direct comparisons. Reusing LSTM weights helped most when only 1% of the target **training** partition was available.
 
-## Research Objectives
+## Official submission
 
-- Evaluate within-domain and cross-domain sentiment classification performance.
-- Compare LSTM networks with a TF-IDF-based Logistic Regression baseline.
-- Investigate the effect of unequal training dataset sizes.
-- Analyze vocabulary differences, out-of-vocabulary rates, and review lengths.
-- Evaluate domain generalization without target-domain fine-tuning.
+[Final report (PDF)](report/final_report/final_report.pdf) · [Editable LaTeX](report/final_report/main.tex) · [Evidence and experiment inventory](report/final_report/experiment_summary.md) · [Final presentation (animated PowerPoint)](report/presentation/final_presentation_enhanced.pptx) · [Slide PDF](report/presentation/final_presentation_enhanced.pdf) · [Speaker notes](report/presentation/speaker_notes.md) · [Instructor Q&A](report/presentation/instructor_qa.md) · [Final checks](report/FINALIZATION_REPORT.md)
 
-## Dataset
+## Research questions
 
-[Humir Sentiment Datasets](https://huggingface.co/datasets/Alaettin/Humir-Sentiment-Datasets)
+- How much does performance fall across domains, and does direction matter?
+- Can a linear classifier compete with an LSTM? How does source tuning change model size and transfer?
+- Which layers benefit from target supervision? When do source weights beat matched random initialization, and what happens to source performance?
+- How do unfamiliar tokens, length and probability calibration relate to mistakes?
 
-The initial study focuses on two review domains:
+## Data and design
 
-- Movie reviews
-- Hotel reviews
+[Humir Sentiment Datasets](https://huggingface.co/datasets/Alaettin/Humir-Sentiment-Datasets) supplied 65,000 Turkish reviews. We preserved the original polarities (negative 0, positive 1). HTML cleanup, NFC normalization, contact masking and Turkish lowercasing preceded filtering. We removed 27 conflicting rows, 15 cross-domain overlaps and 575 duplicates. No exact cleaned text or review ID overlapped between the six new stratified partitions (seed 42).
 
-Both domains contain positive and negative sentiment labels.
+| Domain | Raw | Train | Validation | Test |
+|---|---:|---:|---:|---:|
+| Movie | 53,400 | 42,576 | 5,322 | 5,323 |
+| Hotel | 11,600 | 8,929 | 1,116 | 1,117 |
 
-## Experimental Settings
+Both models learned their vocabularies on source training text. We selected LR and LSTM settings on source validation data, then tested the same fitted classifier in-domain and on the other domain without updates. We subsequently compared head-only, partial and full supervised LSTM updates at 10%. Full updates and matched scratch training used six nested target training fractions per seed. Scratch kept the source architecture and vocabulary with randomly initialized weights. The independently optimized target-only reference learned a separate vocabulary.
 
-| Experiment | Training Domain | Testing Domain |
-|---|---|---|
-| A | Movie | Movie |
-| B | Movie | Hotel |
-| C | Hotel | Hotel |
-| D | Hotel | Movie |
+## Results
 
-## Models
+**Test Macro F1 before adaptation** averages the two class F1 scores equally. Higher is better. Each row uses the same test partition across models.
 
-- TF-IDF + Logistic Regression
-- Long Short-Term Memory (LSTM)
+| Training → test | Initial LSTM | Tuned LSTM | Tuned LR |
+|---|---:|---:|---:|
+| Movie → Movie | 0.896005 | 0.898522 | 0.902685 |
+| Movie → Hotel | 0.869616 | 0.854065 | 0.871104 |
+| Hotel → Movie | 0.656589 | 0.701849 | 0.718176 |
+| Hotel → Hotel | 0.943553 | 0.949859 | 0.952542 |
 
-## Evaluation Metrics
+The tuned LSTM lost **4.45 percentage points (pp)** from movies to hotels and **24.80 pp** in reverse. Tuning cut hotel parameters by 70.04% and improved Hotel → Movie by 4.53 pp. Movie → Hotel fell 1.56 pp.
 
-- Accuracy
-- Macro Precision
-- Macro Recall
-- Macro F1-score
-- Confusion Matrix
+<img src="results/comprehensive_analysis/figures/transfer_gap.png" width="540" alt="In-domain minus zero-shot Macro F1 by source. Every hotel-trained model lost more than 23 points.">
 
-## Technologies
+**Target supervision and weight reuse answer different questions.** At 10%, full updates improved on zero-shot by 6.34 pp on hotels and 11.87 pp on movies. Against matched scratch the same gains were +0.82 and −0.26 pp. Source retention was 98.40% and 98.39%, respectively.
 
-Python, TensorFlow, Keras, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Hugging Face Datasets and Jupyter Notebook.
+![Three-seed target test curves for full tuning and matched scratch, with zero-shot and target-only references](results/comprehensive_analysis/figures/Macro_F1.png)
 
-## Environment and verification
+The panels use different scales. Error bars are standard deviations over seeds 42, 123 and 2026. At 1%, transfer gained **25.32 pp** with 89 hotel training examples and **4.83 pp** with 426 movie training examples. The full labeled validation sets (1,116 and 5,322) were additional at every ratio. Scratch led on movies from 10% onward.
 
-Create a virtual environment with a Python version supported by the pinned
-dependencies. In PowerShell, run these commands from the repository root.
+## Review the evidence without running code
+
+Start with [model comparisons](results/comprehensive_analysis/tables/model_comparison.csv), [three-seed means](results/comprehensive_analysis/tables/adaptation_summary.csv) and [gains and retention](results/comprehensive_analysis/tables/gain_summary.csv). For target scores in the means table, select the `domain` at the **end** of each `direction`. Source rows measure retention. The [executed analysis](notebooks/08_comprehensive_analysis_executed.ipynb) is a historical record.
+
+[Paired results](results/comprehensive_analysis/tables/agreement_mcnemar_bootstrap_holm.csv) use seed 42. Ten of 26 exact two-sided McNemar tests on paired correctness passed Holm correction at 0.05. The other 16 do not demonstrate equivalence. Individual 95% intervals use 5,000 label-stratified paired bootstrap samples for Macro F1 differences, without multiplicity correction or retraining. For Hotel → Movie at 1% training data, full fine-tuning exceeded matched scratch by **7.02 pp** at seed 42 (D19, 95% bootstrap CI **[5.55, 8.51] pp**). The 4.83 pp above is the three-seed mean.
+
+| Location | Contents |
+|---|---|
+| [configs](configs/) and [src](src/) | Search spaces, selected settings, data checks, model code, evaluation and recovery |
+| [notebooks](notebooks/) and [tests](tests/) | Experiment entry points, historical runs and regression checks |
+| [EDA](results/eda/), [preprocessing](results/preprocessing/) | Descriptive statistics, filtering and split audits |
+| [Baseline](results/baseline/), [LSTM](results/lstm/), [tuning](results/lstm_tuning/) | Validation searches, histories, evaluation and prediction artifacts |
+| [Adaptation](results/domain_adaptation/) and [analysis](results/comprehensive_analysis/) | Direction-specific trials, paired predictions, diagnostics and checksums |
+| [Qualitative analysis](results/qualitative_analysis/) and [report](report/) | Text-free annotations, figures and submission materials |
+
+## Environment and external files
+
+A clone supports inspection. Raw and processed reviews, trained models, recovered LR prediction bundles and private annotation materials are excluded. No checkpoint download is bundled. Obtain permitted data and trusted matching artifacts separately or reproduce training in a separate workspace. Keep private reviews, credentials, serialized weights and local outputs out of Git.
+
+Use a fresh Python 3.11 environment from the repository root. The baseline notebook recorded Python 3.11.0. [Direct dependencies](requirements.txt) and the [local lock](requirements-lock.txt) target TensorFlow 2.20.0. Colab tuning and adaptation recorded Python 3.13.18, TensorFlow 2.21.0, Keras 3.15.1 and Tesla T4. The lock does not recreate that runtime. LR joblib recovery checks for scikit-learn 1.9.1. The PowerShell example uses the standard per-user Python 3.11 path. Set `$python311` to your installation if different.
 
 ```powershell
-python -m venv .venv
+$python311 = "$HOME\AppData\Local\Programs\Python\Python311\python.exe"
+& $python311 --version
+& $python311 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-lock.txt
+python -m pip check
 python tests/check_environment.py
-python -m unittest discover -s tests -v
-python tests/verify_research.py
 python -m jupyter lab
 ```
 
-`requirements.txt` lists the direct dependencies. Use the lockfile to reproduce
-the recorded experiment. The synthetic tests run without the HUMIR data.
-The research verification requires the existing raw CSV and six processed
-partitions. It checks filtering counts, exact row order, labels, text and ID
-overlap, then trains and evaluates the Movie baseline on training and validation
-only. It writes no datasets, models, or figures.
+For **saved LR reuse**, use a separate environment with pandas 2.2.3. The local lock pins pandas 3.1.2, which changed parsed historical scores by up to 1.11 × 10⁻¹⁶ here and failed the exact provenance check. The existing recovery environment validated all four sets with Python 3.11, pandas 2.2.3, NumPy 2.4.6 and scikit-learn 1.9.1. In a fresh copy of the environment above, run `python -m pip install pandas==2.2.3` and `python -m pip check` before launching Jupyter. Keep the historical JSON and checksums intact.
 
-## Project architecture
+The full synthetic suite (`python -m unittest discover -s tests -v`) includes model fitting. `python tests/verify_research.py` requires local partitions and trains a movie baseline. Neither command is needed to read results.
 
-| Location | Responsibility |
-|---|---|
-| `notebooks/` | Learning examples, experiment orchestration, interpretation, and plots |
-| `configs/` | Preprocessing, split, LSTM preparation, and baseline experiment settings |
-| `src/config.py`, `src/utils.py` | Repository paths, dataset identifier, and output directories |
-| `src/data_loader.py` | Local CSV and JSON loading, validation, memory measurement, and feature/label selection |
-| `src/preprocessing.py`, `src/data_quality.py` | Turkish text cleaning, contact masking, overlap checks, and ordered filtering |
-| `src/data_splitting.py` | Label encoding, stratified partitions, and partition export and validation |
-| `src/text_analysis.py` | Review lengths, token counts, vocabulary overlap, coverage, and n-grams |
-| `src/baseline.py`, `src/evaluation.py` | Sparse TF-IDF, Logistic Regression, coefficients, and binary and macro metrics |
-| `src/visualization.py` | Exploratory, coverage, confusion-matrix, and coefficient figures |
-| `tests/` | Environment check, synthetic unit tests, and read-only research verification |
-| `data/`, `models/`, `results/`, `report/` | Local datasets, optional model artifacts, analysis results, and reporting |
+## Recompute analyses from saved predictions
 
-## Notebook workflow
+Use a disposable clean checkout. Keep `results/lstm/`, `results/lstm_tuning/` and `results/domain_adaptation/` intact. Open [08](notebooks/08_comprehensive_analysis.ipynb) in a working copy. Match `BRANCH` and `EXPECTED_COMMIT` to the reviewed checkout. Colab requires a full commit SHA. Run the inventory and catalog checks first. Set `OUTPUT_DIR` to a fresh location such as `root / "results/predictions/day9_repeat"` with no adjacent ZIP. Leave `PRIVATE_TEXT = False`.
 
-1. `00_lstm_learning.ipynb` demonstrates LSTM mechanics on synthetic reviews.
-2. `01_data_exploration.ipynb` reads `data/raw/humir_sentiment.csv`. If missing,
-   it fetches the HUMIR training split and creates the local CSV. It outputs
-   aggregate descriptive statistics and exploratory figures.
-3. `02_data_preprocessing.ipynb` cleans and filters reviews, encodes Negative as 0
-   and Positive as 1, and builds deterministic, stratified 80/10/10 partitions
-   with seed 42. By default it verifies the existing CSVs. For a fresh local
-   dataset, set `EXPORT_PARTITIONS = True` in the export cell when all six
-   destinations are absent. The notebook reads settings from
-   `configs/preprocessing_config.json`.
-4. `03_logistic_regression_baseline.ipynb` starts with synthetic TF-IDF and
-   Logistic Regression examples, then runs Movie training, validation, and
-   coefficient analysis. The vectorizer fits on Movie training only and
-   transforms validation using the fitted vocabulary. Baseline settings are
-   in `configs/baseline_config.json`.
+- Set `RUN_ANALYSIS` and `RUN_STATISTICS` to `True` for tables and paired tests. Inspect skipped comparisons. The clone alone lacks inputs for the full analysis.
+- Point `STORAGE` at a project containing `data/processed/` for `USE_DATA`. For `USE_VOCABULARY`, also supply matching `models/movie_lstm_optimized.keras` and `models/hotel_lstm_optimized.keras`. Fingerprint failures require matching artifacts.
+- For all LR pairs, use `USE_SAVED_LR` with matching `models/baseline/` joblib files for checksum verification and validated `results/predictions/day9_lr/` CSV/JSON pairs under `LR_STORAGE`. Alternatively, only for trusted local artifacts, use `RUN_LR_PREFLIGHT` and `TRUST_LR_ARTIFACTS` with the movie and hotel model/vectorizer joblib pairs under `models/baseline/`. After successful checks use `RECOVER_LR_PREDICTIONS` with an unused recovery destination. Keep reuse and recovery mutually exclusive.
+- [09](notebooks/09_qualitative_analysis.ipynb) summarizes the existing text-free annotation CSV. Run only on a copy because it writes figures and counts.
 
-Start the notebooks from the repository root or the `notebooks/` directory.
-Keep raw and processed reviews local. Committed analysis outputs should contain
-aggregate results or synthetic examples.
+## Reproduce experiments separately
 
-## Project status and limitations
+Use fresh outputs throughout. The notebooks include checkout guards, Drive paths and historical branch settings. In disposable notebook copies set the reviewed branch and full commit, ensure the checked-out code matches, and keep writes away from the archived results. Colab uses `MyDrive/turkish-cross-domain-sentiment/`. Carry each stage’s matching exports into the corresponding paths consumed by the next stage. New fits can produce different hashes and scores.
 
-Day 4, Steps 1–9 are complete through Movie Logistic Regression validation and
-coefficient analysis. Hotel Logistic Regression training and validation is the
-next experimental step. Cross-domain evaluation and real-data LSTM experiments
-are pending.
+1. Optional [00](notebooks/00_lstm_learning.ipynb) illustrates LSTM mechanics. [01](notebooks/01_data_exploration.ipynb) reads `data/raw/humir_sentiment.csv` or fetches the Humir train split if absent. Verify the raw counts and schema.
+2. [02](notebooks/02_data_preprocessing.ipynb) defaults to verification. Set `EXPORT_PARTITIONS = True` only when all six output CSVs are absent under `data/processed/`. Check the split and overlap tables.
+3. [03](notebooks/03_logistic_regression_baseline.ipynb) runs LR search and evaluation. [04](notebooks/04_lstm_movie.ipynb) and [05](notebooks/05_lstm_hotel.ipynb) run the initial LSTMs. Notebook 04 requires a Colab GPU. Replace the username placeholder in the working copy and check the clone URL and commit. Use Colab Secrets for `GITHUB_TOKEN` when cloning. Place the six CSVs under the Drive project’s `data/processed/`.
+4. [06](notebooks/06_lstm_hyperparameter_tuning.ipynb) runs once per `SOURCE` (`Movie`, `Hotel`). Start with `RUN_MODE = 'new'` and `BUDGET = None`. Use `'resume'` only for compatible runs. Enable `EVALUATE_TESTS` after selection. Preserve optimized configs, model files and tuning metadata together.
+5. [07](notebooks/07_domain_adaptation.ipynb) defaults to `MODE = 'smoke'`, which runs training tests regardless of the production budget. For verification alone, select `'preflight'`. For reproduction, use `'preflight'` before `'production'` for `movie_to_hotel` and `hotel_to_movie` separately. In production, `BUDGET = 0` prevents new fits. Allow 50 new fits per direction for a complete fresh run. Enable `EVALUATE_TEST` only after selection. Use the numbered source notebooks for reruns and keep `_executed` copies unchanged.
+6. Follow the saved-prediction procedure above for 08 and 09. The existing annotations refer to the original prediction transitions only.
 
-The experiment covers only movie and hotel reviews, with substantially fewer
-hotel reviews. Leakage checks cover exact cleaned text and review IDs. Near
-duplicates and paraphrases can still overlap. Contact masking follows the
-existing pattern-based rules. Whitespace TF-IDF leaves punctuation and Turkish
-word variants in the feature space. Movie validation alone provides no estimate
-of Hotel or cross-domain performance.
+To rebuild the paper with Tectonic and its IEEEtran bundle, run from the root. The paper reads the TikZ sources in [figures](report/final_report/figures/) and the original plots in the results tree. The [report verification notes](report/final_report/REPORT_ENHANCEMENT_SUMMARY.md) describe the checks and remaining reference question.
 
-## Academic Context
-
-Artificial Intelligence Course Project
-
-Department of Computer Engineering
-
-Dokuz Eylül University, Türkiye
-
-## Logistic Regression Baseline
-
-Two independent TF-IDF and Logistic Regression classifiers were developed to investigate in-domain performance and zero-shot cross-domain sentiment classification.
-
-### Experimental Results
-
-| Training Domain | Test Domain | Accuracy | Macro F1 |
-|---|---|---:|---:|
-| Movie | Movie | 90.27% | 90.27% |
-| Movie | Hotel | 87.20% | 87.11% |
-| Hotel | Movie | 71.82% | 71.82% |
-| Hotel | Hotel | 95.26% | 95.25% |
-
-### Selected Hyperparameters
-
-| Parameter | Movie | Hotel |
-|---|---|---|
-| C | 10.0 | 10.0 |
-| N-gram range | (1, 2) | (1, 1) |
-| Maximum features | 50,000 | 20,000 |
-
-A total of 66 hyperparameter configurations were evaluated using source-domain validation partitions.
-
-### Main Findings
-
-- Both classifiers achieved strong in-domain performance.
-- Cross-domain performance was asymmetric.
-- The movie classifier demonstrated stronger transferability to the hotel domain.
-- The hotel classifier experienced a larger performance drop when transferred to movie reviews.
-- Vocabulary coverage and dataset size differences require further investigation.
-
-### Development Progress
-
-- [x] Environment setup and LSTM fundamentals
-- [x] Dataset acquisition and exploratory analysis
-- [x] Text preprocessing and dataset partitioning
-- [x] Project modularization
-- [x] TF-IDF and Logistic Regression baseline
-- [x] Hyperparameter selection
-- [x] In-domain and cross-domain baseline evaluation
-- [x] Vocabulary and OOV analysis
-- [ ] Movie LSTM
-- [ ] Hotel LSTM
-- [ ] Equal-size experiments
-- [ ] Comparative error analysis
-- [ ] Final research report
-
-### Baseline Reproduction
-
-Run `notebooks/03_logistic_regression_baseline.ipynb` using the configured Python environment after preparing the dataset partitions.
-
-Experimental configurations are stored in `configs/`, reusable Python implementations in `src/`, and aggregate experimental results in `results/baseline/`.
-
-Run automated tests from the repository root:
-
-```bash
-python -m unittest discover -s tests -v
+```powershell
+Set-Location report/final_report
+tectonic main.tex
+Copy-Item main.pdf final_report.pdf
 ```
 
-Run the original research regression verification:
+## Scope and limitations
 
-```bash
-python tests/verify_research.py
-```
+Two domains, unequal source sizes, different vocabulary caps and capacities prevent a causal attribution to domain alone. Equal-size source experiments and additional domains remain future work. Frozen vocabularies restrict adaptation. Review-level OOV associations were weak. Statistics were exploratory after earlier test inspection. Three adaptation seeds give limited evidence about training variability. Timing excludes full search costs and varies by runtime.
+
+Recovered LR predictions reproduced historical aggregate classification scores, but Day 4 fingerprints are missing. Exact identity with historical per-review predictions cannot be established.
+
+The exploratory analysis used AI-assisted initial annotations for 60 deterministically selected reviews, ten corrected, ten new and ten persistent errors per direction. The researcher checked and confirmed six cases of possible label ambiguity. The other 54 lack systematic human verification. No labels changed. Independent annotation and agreement assessment remain future work. Category counts describe only this sample.

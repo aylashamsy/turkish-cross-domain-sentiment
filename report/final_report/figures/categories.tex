@@ -1,0 +1,8 @@
+% Primary category counts from results/qualitative_analysis/qualitative_category_counts.csv
+\begin{tikzpicture}[x=2.38mm,y=4.45mm,font=\footnotesize]
+\foreach \lab/\num [count=\i] in {Mixed sentiment/18,Sarcasm or irony/10,Negation/8,Possible label ambiguity/6,Ambiguous sentiment/6,Domain-specific vocabulary/5,Long contextual dependency/3,Unclear/2,Informal language or spelling/1,Other/1}{
+  \node[anchor=east] at (0,-\i) {\lab};
+  \fill[jade] (0,-\i-.28) rectangle (\num,-\i+.28);
+  \node[anchor=west,text=deep] at (\num,-\i) {\num};
+}
+\end{tikzpicture}
