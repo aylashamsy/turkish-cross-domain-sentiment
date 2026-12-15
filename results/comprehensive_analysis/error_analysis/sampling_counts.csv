@@ -1,0 +1,7 @@
+direction,transition,available,sampled
+movie_to_hotel,Fixed errors,99,10
+movie_to_hotel,New errors,18,10
+movie_to_hotel,Still wrong,62,10
+hotel_to_movie,Fixed errors,830,10
+hotel_to_movie,New errors,191,10
+hotel_to_movie,Still wrong,757,10

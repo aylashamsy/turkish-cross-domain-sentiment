@@ -1,0 +1,3 @@
+analysis,status,reason
+movie_to_hotel private text,unavailable,Not requested or verified test data unavailable
+hotel_to_movie private text,unavailable,Not requested or verified test data unavailable

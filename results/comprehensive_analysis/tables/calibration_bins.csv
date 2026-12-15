@@ -1,0 +1,101 @@
+direction,model,variant,left,right,count,mean_confidence,accuracy
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.5,0.55,42,0.5271778447619048,0.5238095238095238
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.55,0.6,33,0.5732012854545455,0.6363636363636364
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.6,0.65,38,0.628421750263158,0.6578947368421053
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.65,0.7,58,0.6746955600000001,0.7413793103448276
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.7,0.75,48,0.7228905189583333,0.6458333333333334
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.75,0.8,49,0.7741972951020407,0.6938775510204082
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.8,0.85,72,0.8297488383333333,0.7222222222222222
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.85,0.9,106,0.8781665460660376,0.8867924528301887
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.9,0.95,164,0.9281010970731708,0.8597560975609756
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,0.95,1.0,507,0.9804887920982052,0.9723865877712031
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.5,0.55,13,0.5241909462672013,0.5384615384615384
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.55,0.6,19,0.5770795800183949,0.6842105263157895
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.6,0.65,19,0.6213222349944868,0.6842105263157895
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.65,0.7,13,0.6757489832547995,0.8461538461538461
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.7,0.75,25,0.7206471204757691,0.76
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.75,0.8,26,0.7773648941746125,0.6923076923076923
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.8,0.85,29,0.8274266822584744,0.7586206896551724
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.85,0.9,36,0.8776253428724077,0.6666666666666666
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.9,0.95,79,0.9266061243377154,0.8607594936708861
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,0.95,1.0,858,0.989982618853091,0.9813519813519813
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.5,0.55,17,0.5224834925988141,0.5294117647058824
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.55,0.6,25,0.5683939445018769,0.6
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.6,0.65,23,0.6258711257706517,0.5652173913043478
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.65,0.7,25,0.6758697426319122,0.72
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.7,0.75,27,0.7249806490209367,0.5925925925925926
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.75,0.8,22,0.7778836576776071,0.7272727272727273
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.8,0.85,47,0.8285920822874029,0.7872340425531915
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.85,0.9,39,0.8761283266238677,0.8461538461538461
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.9,0.95,72,0.9291771099799209,0.875
+movie_to_hotel,Matched scratch LSTM/movie_to_hotel/scratch/0.1/42/hotel,Matched scratch LSTM,0.95,1.0,820,0.9861216985242919,0.9768292682926829
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.5,0.55,332,0.5245281751506023,0.5120481927710844
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.55,0.6,307,0.5734646580456026,0.5179153094462541
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.6,0.65,307,0.6250286400977199,0.5504885993485342
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.65,0.7,324,0.6756701938580247,0.5771604938271605
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.7,0.75,343,0.7256048185131194,0.6297376093294461
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.75,0.8,375,0.7753160022666667,0.72
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.8,0.85,458,0.8252331179694324,0.6834061135371179
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.85,0.9,564,0.8766804146152481,0.7163120567375887
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.9,0.95,852,0.9268357022100938,0.7312206572769953
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,0.95,1.0,1461,0.972938439035729,0.838466803559206
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.5,0.55,271,0.5266896204754875,0.5571955719557196
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.55,0.6,269,0.5741472449222905,0.5724907063197026
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.6,0.65,237,0.6260966374401302,0.6329113924050633
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.65,0.7,252,0.6743578875348681,0.6547619047619048
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.7,0.75,273,0.7264643608432113,0.7509157509157509
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.75,0.8,354,0.7756470867806236,0.7033898305084746
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.8,0.85,413,0.8269606725499936,0.8062953995157385
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.85,0.9,535,0.8766904332509665,0.8654205607476636
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.9,0.95,893,0.9271724579891258,0.8712206047032475
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,0.95,1.0,1826,0.9746887048366984,0.9457831325301205
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.5,0.55,264,0.5236371038763812,0.5681818181818182
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.55,0.6,219,0.5750301678975424,0.5753424657534246
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.6,0.65,195,0.6249859695251171,0.6256410256410256
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.65,0.7,218,0.6740334969048106,0.6605504587155964
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.7,0.75,267,0.7243323314948922,0.6928838951310862
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.75,0.8,301,0.7765516417466128,0.7774086378737541
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.8,0.85,375,0.8258417814970016,0.8053333333333333
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.85,0.9,555,0.8782371371984482,0.8198198198198198
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.9,0.95,1070,0.9290319151201538,0.8719626168224299
+hotel_to_movie,Matched scratch LSTM/hotel_to_movie/scratch/0.1/42/movie,Matched scratch LSTM,0.95,1.0,1859,0.9676988575484297,0.9526627218934911
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.5,0.55,167,0.5233740403979491,0.5269461077844312
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.55,0.6,159,0.5731430661399337,0.5849056603773585
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.6,0.65,153,0.626896113965246,0.6143790849673203
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.65,0.7,170,0.6767448351863243,0.6176470588235294
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.7,0.75,209,0.7230850445171966,0.7559808612440191
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.75,0.8,254,0.7765430852869051,0.84251968503937
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.8,0.85,321,0.8255287723885866,0.8566978193146417
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.85,0.9,372,0.8766291350658004,0.9139784946236559
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.9,0.95,698,0.9277542290745088,0.9355300859598854
+movie_to_movie,Optimized LR/movie_to_movie,Optimized LR,0.95,1.0,2820,0.9862128205888094,0.9875886524822695
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.5,0.55,52,0.5199769946970733,0.5576923076923077
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.55,0.6,36,0.5770993026467761,0.5
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.6,0.65,37,0.6274518253958383,0.6486486486486487
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.65,0.7,42,0.6722297841819953,0.5952380952380952
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.7,0.75,44,0.7226466415997723,0.7727272727272727
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.75,0.8,62,0.7758460599347251,0.7903225806451613
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.8,0.85,74,0.8238465479879784,0.8108108108108109
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.85,0.9,86,0.8773204293950367,0.8488372093023255
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.9,0.95,153,0.9281184781440212,0.9084967320261438
+movie_to_hotel,Optimized LR/movie_to_hotel,Optimized LR,0.95,1.0,531,0.9852726906999539,0.9849340866290018
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.5,0.55,491,0.5247019895609456,0.5315682281059063
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.55,0.6,496,0.5767175351640758,0.5463709677419355
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.6,0.65,490,0.6253672567172526,0.5959183673469388
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.65,0.7,466,0.6743578139688565,0.6158798283261803
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.7,0.75,497,0.7257108870556215,0.7022132796780685
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.75,0.8,497,0.7748845581048787,0.6981891348088531
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.8,0.85,506,0.8246981953991115,0.7312252964426877
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.85,0.9,541,0.874103543232189,0.7948243992606284
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.9,0.95,587,0.9246958224479996,0.868824531516184
+hotel_to_movie,Optimized LR/hotel_to_movie,Optimized LR,0.95,1.0,752,0.9774593828686026,0.9388297872340425
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.5,0.55,21,0.5227553818731491,0.47619047619047616
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.55,0.6,22,0.5773199528533823,0.6363636363636364
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.6,0.65,17,0.633473003900783,0.6470588235294118
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.65,0.7,29,0.6765572004325889,0.8275862068965517
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.7,0.75,23,0.7195151690651024,0.7391304347826086
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.75,0.8,30,0.7755539085742617,0.8666666666666667
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.8,0.85,31,0.8247289657865834,0.8709677419354839
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.85,0.9,54,0.8794148382927861,0.9444444444444444
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.9,0.95,114,0.9313098906493704,0.9912280701754386
+hotel_to_hotel,Optimized LR/hotel_to_hotel,Optimized LR,0.95,1.0,776,0.9882570431040305,0.9935567010309279

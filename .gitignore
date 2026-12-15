@@ -46,3 +46,6 @@ results/logs/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Private qualitative annotation data
+/private/

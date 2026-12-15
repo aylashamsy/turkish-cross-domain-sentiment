@@ -1,0 +1,15 @@
+{
+  "executed_pairs": 26,
+  "notes": [
+    "Exploratory post-hoc analyses of previously inspected tests. Conditional on frozen models.",
+    "Exact McNemar tests discordant correctness, not Macro F1. Holm family includes executed pairs only.",
+    "Paired label-stratified percentile intervals are individual, not simultaneous or retraining intervals.",
+    "Non-rejection does not imply equivalence. SD across three seeds is descriptive.",
+    "Fixed labeled target validation is additional to each subset. Scratch retains the source vocabulary.",
+    "Seconds measure incremental fitting. Selected source fit plus adaptation excludes search and pipeline costs. Hardware, runtime and loss definitions can differ.",
+    "Initial total parameters equal trainable counts for the unfrozen architecture. No historical LR or initial checkpoint SHA.",
+    "Review associations are descriptive. LSTM OOV differs from TF-IDF coverage.",
+    "Confidence bins are left closed, right open except final inclusive. ECE weights by review count.",
+    "Manual fields start blank. Multiple categories allowed. No automated explanation is verified."
+  ]
+}

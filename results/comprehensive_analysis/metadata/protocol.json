@@ -1,0 +1,80 @@
+{
+  "config": {
+    "protocol": "day9-exploratory-v1",
+    "primary_seed": 42,
+    "reference_ratio": 0.1,
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 42,
+    "alpha": 0.05,
+    "manual_per_category": 10,
+    "small_bin": 30,
+    "association_replicates": 500,
+    "high_confidence": 0.9,
+    "low_confidence_below": 0.6,
+    "full_score_fractions": [
+      0.9,
+      0.95,
+      0.99,
+      1.0
+    ],
+    "annotation_categories": [
+      "Negation",
+      "Sarcasm or irony",
+      "Mixed sentiment",
+      "Domain-specific vocabulary",
+      "Ambiguous sentiment",
+      "Informal language or spelling",
+      "Long contextual dependency",
+      "Possible label ambiguity",
+      "Other",
+      "Unclear"
+    ]
+  },
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "numpy": "2.4.6",
+  "sklearn": "1.6.1",
+  "scipy": "1.16.3",
+  "implementation": "4f13d23776e139ecd95a504704e0496d4c206f8b925558e89759d23144a6a79b",
+  "test_fingerprints": {
+    "movie": "db69b951253125148094f1d27fdbc019775d5698aed264f0cbfffc061a67fc67",
+    "hotel": "21742c56ffb1ee9ccfd45c8b0af045beca2f7b115edcf24b5be5c6701e706686"
+  },
+  "design": {
+    "protocol": "day8-v1",
+    "direction": "movie_to_hotel",
+    "budget": 0,
+    "evaluate_test": false,
+    "strategies": [
+      "head_only",
+      "partial",
+      "full"
+    ],
+    "learning_rates": [
+      1e-05,
+      0.0001,
+      0.0005
+    ],
+    "scratch_rates": [
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "ratios": [
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "batch_size": 64,
+    "max_epochs": 15,
+    "patience": 3
+  }
+}

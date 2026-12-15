@@ -1,0 +1,32 @@
+﻿direction,transition,primary_category,count
+hotel_to_movie,Fixed errors,Ambiguous sentiment,2
+hotel_to_movie,Fixed errors,Domain-specific vocabulary,2
+hotel_to_movie,Fixed errors,Long contextual dependency,1
+hotel_to_movie,Fixed errors,Mixed sentiment,1
+hotel_to_movie,Fixed errors,Negation,2
+hotel_to_movie,Fixed errors,Other,1
+hotel_to_movie,Fixed errors,Sarcasm or irony,1
+hotel_to_movie,New errors,Ambiguous sentiment,1
+hotel_to_movie,New errors,Domain-specific vocabulary,2
+hotel_to_movie,New errors,Mixed sentiment,5
+hotel_to_movie,New errors,Negation,1
+hotel_to_movie,New errors,Sarcasm or irony,1
+hotel_to_movie,Still wrong,Ambiguous sentiment,2
+hotel_to_movie,Still wrong,Long contextual dependency,2
+hotel_to_movie,Still wrong,Mixed sentiment,3
+hotel_to_movie,Still wrong,Possible label ambiguity,2
+hotel_to_movie,Still wrong,Sarcasm or irony,1
+movie_to_hotel,Fixed errors,Domain-specific vocabulary,1
+movie_to_hotel,Fixed errors,Mixed sentiment,2
+movie_to_hotel,Fixed errors,Negation,1
+movie_to_hotel,Fixed errors,Sarcasm or irony,4
+movie_to_hotel,Fixed errors,Unclear,2
+movie_to_hotel,New errors,Ambiguous sentiment,1
+movie_to_hotel,New errors,Mixed sentiment,4
+movie_to_hotel,New errors,Negation,3
+movie_to_hotel,New errors,Sarcasm or irony,2
+movie_to_hotel,Still wrong,Informal language or spelling,1
+movie_to_hotel,Still wrong,Mixed sentiment,3
+movie_to_hotel,Still wrong,Negation,1
+movie_to_hotel,Still wrong,Possible label ambiguity,4
+movie_to_hotel,Still wrong,Sarcasm or irony,1

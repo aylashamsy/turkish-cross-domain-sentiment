@@ -1,0 +1,33 @@
+direction,model,variant,stratum,variable,n,rho,lower,upper,valid_replicates,status
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,all,tokens,1117,-0.10994265240622847,-0.16731624558329347,-0.044916450528003034,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,all,oov_rate,1117,0.022965394244344673,-0.033331460325149116,0.07582941792612473,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,Empty,oov_rate,0,,,,0,undefined: constant or empty
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,1–20,oov_rate,304,0.06776002482345582,-0.04158526083742717,0.1740334685124395,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,21–50,oov_rate,259,0.03701104265295328,-0.08081929892391272,0.15566175418755263,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,51–100,oov_rate,270,-0.0547984294067104,-0.1549802640317308,0.06184414655161285,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,101–200,oov_rate,202,-0.03908399533993818,-0.18231414424325942,0.0914738259999056,500,descriptive
+movie_to_hotel,Optimized LSTM/movie_to_hotel,Optimized LSTM,>200,oov_rate,82,0.1797779379451956,-0.02838957524837107,0.3579967543966495,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,all,tokens,1117,-0.01602240057586617,-0.07332030589109713,0.055929382277774116,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,all,oov_rate,1117,0.058949447783931484,0.0032957093340785617,0.11862919134396506,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,Empty,oov_rate,0,,,,0,undefined: constant or empty
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,1–20,oov_rate,304,0.14297367834428062,0.033938908439207716,0.24927717554368556,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,21–50,oov_rate,259,-0.01560203677356444,-0.12524947775237869,0.09760075831111416,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,51–100,oov_rate,270,0.012633872065588712,-0.09864238217660659,0.12779325533103725,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,101–200,oov_rate,202,-0.03309323311835495,-0.15837400558657483,0.10131113140398298,500,descriptive
+movie_to_hotel,Fine-tuned LSTM/movie_to_hotel/full/0.1/42/hotel,Fine-tuned LSTM,>200,oov_rate,82,0.08705258781208054,-0.0837270506703231,0.25829821624613153,499,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,all,tokens,5323,-0.001768438402836793,-0.03080776086962806,0.02654715877603668,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,all,oov_rate,5323,0.045832845577616965,0.01620679906137842,0.07258224411276844,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,Empty,oov_rate,0,,,,0,undefined: constant or empty
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,1–20,oov_rate,2318,0.03476964009137214,-0.004386236196232843,0.0757483252306644,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,21–50,oov_rate,2130,0.07344667206788073,0.03256702147961551,0.12105973064987942,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,51–100,oov_rate,659,0.01964289428349508,-0.056254270894979044,0.09939509437312628,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,101–200,oov_rate,179,0.007638213529734703,-0.12580386131163968,0.1492092884025314,500,descriptive
+hotel_to_movie,Optimized LSTM/hotel_to_movie,Optimized LSTM,>200,oov_rate,37,0.016614444008872527,-0.27745669361570013,0.3139062505315965,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,all,tokens,5323,0.0373218207225401,0.013196291298261097,0.06776803225943852,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,all,oov_rate,5323,0.08910741586603373,0.06400350206699144,0.11288175504801397,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,Empty,oov_rate,0,,,,0,undefined: constant or empty
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,1–20,oov_rate,2318,0.10140371927879364,0.06282267005136456,0.13823755547284078,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,21–50,oov_rate,2130,0.09178427874806014,0.04761306626923562,0.13712365064025936,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,51–100,oov_rate,659,0.048815144733050916,-0.02795357478276838,0.1295144197908916,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,101–200,oov_rate,179,0.06787893759580214,-0.06827218026990416,0.2202644361819174,500,descriptive
+hotel_to_movie,Fine-tuned LSTM/hotel_to_movie/full/0.1/42/movie,Fine-tuned LSTM,>200,oov_rate,37,-0.11209878485575818,-0.4575261594645456,0.2236802397518794,500,descriptive

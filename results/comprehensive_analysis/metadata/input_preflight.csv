@@ -1,0 +1,9 @@
+direction,input,status
+movie_to_hotel,hotel_test,verified
+movie_to_hotel,hotel_train,verified
+movie_to_hotel,hotel_validation,verified
+movie_to_hotel,movie_lstm_optimized.keras,verified
+hotel_to_movie,movie_test,verified
+hotel_to_movie,movie_train,verified
+hotel_to_movie,movie_validation,verified
+hotel_to_movie,hotel_lstm_optimized.keras,verified

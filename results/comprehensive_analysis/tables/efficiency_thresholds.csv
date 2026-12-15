@@ -1,0 +1,9 @@
+direction,fraction,threshold,first_observed_ratio
+movie_to_hotel,0.9,0.8470587362314256,0.01
+movie_to_hotel,0.95,0.8941175549109491,0.05
+movie_to_hotel,0.99,0.9317646098545681,0.5
+movie_to_hotel,1.0,0.9411763735904728,1.0
+hotel_to_movie,0.9,0.7805777141712249,0.05
+hotel_to_movie,0.95,0.8239431427362929,0.25
+hotel_to_movie,0.99,0.8586354855883473,1.0
+hotel_to_movie,1.0,0.867308571301361,1.0
