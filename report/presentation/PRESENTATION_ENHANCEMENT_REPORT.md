@@ -2,7 +2,7 @@
 
 ## Files and scope
 
-The [enhanced PowerPoint](final_presentation_enhanced.pptx) expands the original 19 slides to 30 widescreen slides. The earlier deck and its byte-identical backup remain local. The [static PDF](final_presentation_enhanced.pdf) contains all answers and findings. The [speaker notes](speaker_notes.md) follow the enhanced order and include presenter cues, questions, transitions and sources. The old deck retains its original embedded notes.
+The [enhanced PowerPoint](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/final_presentation_enhanced.pptx) expands the original 19 slides to 30 widescreen slides. The earlier deck and its byte-identical backup remain local. The [static PDF](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/final_presentation_enhanced.pdf) contains all answers and findings. The [speaker notes](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/speaker_notes.md) follow the enhanced order and include presenter cues, questions, transitions and sources. The old deck retains its original embedded notes.
 
 The presenters are Ayla Shamsi and Taha Bugra Kucukenez, Department of Computer Engineering, Dokuz Eylul University, Izmir, Türkiye. Allow approximately 22 minutes as a rehearsal starting point. This is an estimate, not a timed delivery.
 

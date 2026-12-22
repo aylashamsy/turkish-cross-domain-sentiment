@@ -6,9 +6,15 @@ Artificial Intelligence course project · Department of Computer Engineering, Do
 
 A Turkish sentiment classifier trained on hotels lost far more performance on movies than a movie classifier lost on hotels. Tuned TF-IDF logistic regression (LR) led all four direct comparisons. Reusing LSTM weights helped most when only 1% of the target **training** partition was available.
 
-## Official submission
+## Classroom presentation
 
-[Final report (PDF)](report/final_report/final_report.pdf) · [Editable LaTeX](report/final_report/main.tex) · [Evidence and experiment inventory](report/final_report/experiment_summary.md) · [Final presentation (animated PowerPoint)](report/presentation/final_presentation_enhanced.pptx) · [Slide PDF](report/presentation/final_presentation_enhanced.pdf) · [Speaker notes](report/presentation/speaker_notes.md) · [Instructor Q&A](report/presentation/instructor_qa.md) · [Final checks](report/FINALIZATION_REPORT.md)
+[Animated PowerPoint with Turkish speaker notes](report/presentation/final_presentation.pptx) · [Slide PDF](report/presentation/final_presentation.pdf) · [Instructor Q&A](report/presentation/instructor_qa.md)
+
+The current presentation has 29 slides. Use the notes embedded in PowerPoint for this version. The [standalone script](report/presentation/speaker_notes.md), [preview](report/presentation/slide_preview.png) and [design review](report/presentation/review.md) cover the earlier 17-slide version.
+
+## Project report
+
+[Final report (PDF)](report/final_report/final_report.pdf) · [Editable LaTeX](report/final_report/main.tex) · [Evidence and experiment inventory](report/final_report/experiment_summary.md) · [Original submission checks](report/FINALIZATION_REPORT.md)
 
 ## Research questions
 

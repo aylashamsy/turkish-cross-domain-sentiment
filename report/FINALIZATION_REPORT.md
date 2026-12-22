@@ -7,9 +7,9 @@
 | Item | Verified version |
 |---|---|
 | [Final academic report](final_report/final_report.pdf) | 12 IEEEtran pages, 18 tables, 13 figures, 16 equations and 15 references. The approved PDF and [LaTeX](final_report/main.tex) already had the correct D19 interval. Neither was rebuilt. |
-| [Final presentation](presentation/final_presentation_enhanced.pptx) | 30 editable slides with native animations. Use Slide Show mode for the activity. |
-| [Static presentation PDF](presentation/final_presentation_enhanced.pdf) | 30 pages exported by PowerPoint from the corrected deck. Reveals are already visible. |
-| [Speaker notes](presentation/speaker_notes.md) and [instructor Q&A](presentation/instructor_qa.md) | 30 note sections aligned with the deck and 30 instructor questions. |
+| [Final presentation](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/final_presentation_enhanced.pptx) | 30 editable slides with native animations. Use Slide Show mode for the activity. |
+| [Static presentation PDF](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/final_presentation_enhanced.pdf) | 30 pages exported by PowerPoint from the corrected deck. Reveals are already visible. |
+| [Speaker notes](https://github.com/aylashamsy/turkish-cross-domain-sentiment/blob/87ac1f377dc69e155e16205fb437ebc7c6692f29/report/presentation/speaker_notes.md) and [instructor Q&A](presentation/instructor_qa.md) | 30 note sections aligned with the deck and 30 instructor questions. |
 | [README](../README.md) and [experiment summary](final_report/experiment_summary.md) | Official links, evidence, setup, execution order and reproducibility limits. |
 
 The [report review](final_report/REPORT_ENHANCEMENT_SUMMARY.md) and [presentation review](presentation/PRESENTATION_ENHANCEMENT_REPORT.md) record the previous layout, source and playback checks. The author names and affiliation are unchanged. Original and superseded files stay local, outside the submission.
